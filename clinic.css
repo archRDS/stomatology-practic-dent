@@ -295,7 +295,7 @@
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
 }
-/* Keep the space needed by the longest description when switching services. */
+/* Keep the price list in place when switching services in the two-column layout. */
 .service-switcher .service-directions-grid > li { grid-area: 1 / 1; margin: 0; padding-block: clamp(20px, 3vw, 36px); }
 .service-switcher .service-directions-grid > [inert] { visibility: hidden; }
 .service-switcher .service-directions-grid h3 { font-size: clamp(21px, 2.4vw, 29px); }
@@ -303,6 +303,7 @@
 @media (max-width: 680px) {
   .service-switcher { grid-template-columns: minmax(0, 1fr); }
   .service-switcher .service-directions-grid { align-items: start; }
+  .service-switcher .service-directions-grid > [inert] { display: none; }
   .service-tablist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .service-tab { padding-inline: 8px; font-size: 15px; }
   .service-tab::after { display: none; }
@@ -651,7 +652,11 @@
   .clinic-site .price-summary { gap: 9px; padding: 13px; font-size: 16px; }
   .clinic-site .price-amount { padding-inline: 7px; }
   .clinic-site .price-description { margin-inline: 13px; }
-  .clinic-site .team-grid, .clinic-site .team-grid:has(.team-card--nurse) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .clinic-site .team-grid, .clinic-site .team-grid:has(.team-card--nurse) {
+    --team-mobile-gap: 8px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--team-mobile-gap);
+  }
   .clinic-site .team-card { padding: 12px 10px; }
   .clinic-site .team-card-role { min-height: 0; }
   .clinic-site .team-card-accreditation b { white-space: normal; }
@@ -664,6 +669,14 @@
   .legal-entry, .legal-patient-grid { grid-template-columns: minmax(0, 1fr); }
   .legal-entry { padding-block: 13px; }
   .legal-action { font-size: 14px; }
+}
+
+@media (375px < width <= 600px) {
+  :root:not(.accessibility-mode) .clinic-site .team-grid:not(.team-grid--nurses) > .team-card:nth-child(odd):last-child {
+    grid-column: 1 / -1;
+    inline-size: calc((100% - var(--team-mobile-gap)) / 2);
+    justify-self: center;
+  }
 }
 
 @media (max-width: 375px) {
