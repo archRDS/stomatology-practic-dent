@@ -8,8 +8,8 @@
   <title>Практик Дент — стоматология в Криводановке</title>
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=clinic-20261204">
-  <link rel="stylesheet" href="clinic.css?v=green-contacts">
-  <script src="script.js?v=active-navigation" defer></script>
+  <link rel="stylesheet" href="clinic.css?v=patient-links">
+  <script src="script.js?v=service-panel-layout" defer></script>
   <script src="back-to-top.js" defer></script>
 </head>
 <body class="clinic-site">
@@ -34,7 +34,7 @@
         <div class="masthead-schedule">
           <b><svg class="masthead-icon" aria-hidden="true"><use href="assets/contact-icons.svg#clock"></use></svg>Режим работы</b>
           <dl>
-            <div><dt>Будние дни</dt><dd>09:00–20:00</dd></div>
+            <div><dt>Пн - Пт</dt><dd>09:00–20:00</dd></div>
             <div><dt>Суббота</dt><dd>09:00–18:00</dd></div>
             <div><dt>Воскресенье</dt><dd>Выходной</dd></div>
           </dl>
@@ -48,19 +48,16 @@
         <a href="#service-directions">Услуги</a>
         <a href="#team">Наши специалисты</a>
         <a href="#patients">Пациентам</a>
-        <a href="#contacts">Контакты</a>
         <a href="legal.html">Правовая информация</a>
+        <a href="#contacts">Контакты</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
     <section class="clinic-home" aria-labelledby="hero-title">
+      <h1 class="visually-hidden" id="hero-title">Стоматологическая клиника в Криводановке</h1>
       <div class="shell clinic-hero">
-        <div class="clinic-hero-copy">
-          <h1 id="hero-title">Стоматологическая<br> клиника в&nbsp;Криводановке</h1>
-          <a class="clinic-action clinic-action--light" href="#about">О клинике</a>
-        </div>
         <div class="clinic-photos" data-clinic-photos aria-hidden="true">
           <img class="clinic-slide" data-active src="assets/clinic/carousel-consultation.jpg" width="1920" height="819" alt="" fetchpriority="high" style="--mobile-photo-position: 43%">
           <img class="clinic-slide" src="assets/clinic/carousel-exam.jpg" width="1920" height="819" alt="" fetchpriority="low" style="--mobile-photo-position: 72%">
@@ -72,71 +69,110 @@
 
     <section class="section clinic-about" id="about" aria-labelledby="about-title">
       <div class="shell">
-        <div class="clinic-about-main">
+        <h2 id="about-title">О клинике</h2>
+        <div class="clinic-about-row">
           <div class="clinic-about-copy">
-            <h2 id="about-title">О клинике</h2>
-            <p><strong>«Практик Дент»</strong> — стоматологическая клиника в Криводановке. Мы занимаемся профилактикой, лечим кариес, его осложнения и заболевания дёсен, восстанавливаем зубы и исправляем прикус.</p>
-            <p>На приёме врач оценивает состояние зубов и полости рта, объясняет возможные варианты и подбирает план лечения. Специалисты используют современное оборудование и сертифицированные материалы, уделяя внимание комфорту пациента.</p>
+            <p><strong>«Практик - дент»</strong> — стоматологическая клиника, выполняющая полный спектр стоматологических услуг по профилактике, лечению кариеса и его осложнений, заболеваний дёсен, протезированию, исправлению прикуса.</p>
+            <p>Квалифицированные специалисты используют современные технологии и материалы передовых фирм-производителей.</p>
+            <p>Клиника оснащена современным оборудованием для обеспечения качественного оказания стоматологических услуг. В целях Вашей безопасности любое посещение стоматолога проходит по программе «Анти-СПИД», «Анти-Гепатит». Программа включает в себя использование индивидуальных инструментов и материалов, исключающих передачу инфекции (стерилизация инструментов производится в одноразовых пакетах с контролем качества стерилизации).</p>
           </div>
           <figure class="clinic-about-photo">
             <img src="assets/clinic/clinic-team.jpg" width="1536" height="1024" alt="Два стоматолога готовят кабинет к приёму" loading="lazy" decoding="async">
           </figure>
         </div>
-        <div class="clinic-principles">
-          <div>
-            <h3>Диагностика</h3>
-            <p>Врачи используют радиовизиограф для диагностики и контроля лечения зубов.</p>
+        <div class="clinic-about-row clinic-about-row--reversed">
+          <div class="clinic-about-copy">
+            <p>В стоматологии «Практик - дент» заботятся о безболезненном и комфортном проведении всех диагностических и лечебных манипуляций.</p>
+            <p>Диагностика и лечение зубов осуществляется под обязательным контролем радиовизиографа.</p>
+            <p>В нашей стоматологической клинике важное значение имеет психологическая подготовка к стоматологическому вмешательству, включающая организацию лечебно-охранительного режима, неукоснительное соблюдение сотрудниками правил медицинской этики и деонтологии.</p>
+            <p>Все материалы, применяемые в нашей клинике, имеют соответствующие сертификаты, прошли регистрацию и разрешены к применению на территории Российской Федерации.</p>
           </div>
-          <div>
-            <h3>Стерилизация</h3>
-            <p>Инструменты стерилизуются в одноразовых пакетах с контролем качества.</p>
+          <figure class="clinic-about-photo">
+            <img src="assets/clinic/dentist-checkup.jpg" width="1536" height="1024" alt="Стоматолог обсуждает снимок зубов с пациенткой" loading="lazy" decoding="async">
+          </figure>
+        </div>
+        <div class="clinic-about-row">
+          <div class="clinic-about-copy">
+            <p>Применяя светоотверждаемые материалы последнего поколения, наши доктора создают эстетические и художественные реставрации зубов.</p>
+            <p>Выбрав нашу клинику, вы получите квалифицированную оценку состояния здоровья зубов и полости рта, подбор оптимального плана лечения, профессиональную стоматологическую помощь, комфортный уровень сервиса и гарантии на проведенное лечение.</p>
+            <p>Мы постарались сделать лечение в нашей клинике удобным и комфортным для вас:</p>
+            <ul>
+              <li>предварительная телефонная запись в удобное время;</li>
+              <li>напоминание о приёме накануне визита;</li>
+              <li>индивидуальный и внимательный подход к каждому пациенту;</li>
+              <li>оказание качественных стоматологических услуг в комплексе;</li>
+              <li>приемлемый уровень цен, возможность подобрать оптимальное по затратам лечение.</li>
+            </ul>
+            <p>Не откладывайте заботу о вашем здоровье и мы будем рады помочь вам!</p>
           </div>
-          <div>
-            <h3>Запись и визит</h3>
-            <p>Подбираем удобное время по телефону и напоминаем о приёме накануне.</p>
-          </div>
+          <figure class="clinic-about-photo">
+            <img src="assets/clinic/dentist-treatment.jpg" width="1536" height="1024" alt="Врач осматривает зубы пациента в стоматологическом кресле" loading="lazy" decoding="async">
+          </figure>
         </div>
       </div>
     </section>
 
     <section class="section clinic-service-directions" id="service-directions" aria-labelledby="service-directions-title">
       <div class="shell">
-        <div class="service-directions-heading">
-          <h2 id="service-directions-title">Наши услуги</h2>
-          <a href="#services">Смотреть цены</a>
-        </div>
+        <h2 id="service-directions-title">Наши услуги</h2>
         <ul class="service-directions-grid">
           <li>
             <h3>Профилактика стоматологических заболеваний</h3>
-            <p>Осмотр, профессиональная гигиена и рекомендации по уходу за зубами дома. График профилактических визитов врач подбирает индивидуально.</p>
+            <p>Диагностика, профессиональная гигиена полости рта, лечебно-профилактические мероприятия, обучение принципам индивидуальной гигиены. Проведение профилактики 2 раза в год необходимо для сохранения вашего здоровья.</p>
           </li>
           <li>
             <h3>Лечение зубов</h3>
-            <p>Лечение кариеса и его осложнений, восстановление формы и функции зуба пломбировочными материалами. Врач обсуждает подходящее обезболивание перед лечением.</p>
+            <p>Лечение зубов, проведенное на профессиональном уровне, обеспечит здоровье и красоту вашим зубам на долгое время. Современные технологии и высококачественные материалы позволяют сделать пломбу абсолютно незаметной, полностью восстановить анатомическую форму зуба, а множество видов качественной анестезии избавят вас от дискомфорта во время лечения.</p>
           </li>
           <li>
             <h3>Протезирование</h3>
-            <p>Восстановление зубного ряда, жевательной функции и внешнего вида зубов. Вариант протезирования врач-ортопед подбирает после осмотра.</p>
+            <p>Задачи ортопедического лечения и протезирования зубов:</p>
+            <ul>
+              <li>предотвращение дальнейшего разрушения и деформаций</li>
+              <li>восстановление целостности зубного ряда</li>
+              <li>восстановление функций</li>
+              <li>здоровый внешний вид.</li>
+            </ul>
           </li>
           <li>
             <h3>Исправление прикуса</h3>
-            <p>Консультация и подбор ортодонтического лечения при нарушениях прикуса и положения зубов.</p>
+            <p>В нашей клинике вы можете пройти комплексное лечение современными методами ортодонтии и исправить прикус и другие выраженные дефекты зубных рядов. Индивидуальный подбор эффективного метода лечения и высокая квалификация специалистов клиники гарантируют получение желаемого результата.</p>
           </li>
           <li>
             <h3>Лечение заболеваний дёсен</h3>
-            <p>Диагностика, профилактика и лечение заболеваний дёсен и тканей, которые удерживают зубы, в том числе гингивита и пародонтита.</p>
+            <p>Пародонтология — отдельное направление в стоматологии. Пародонтологи занимаются диагностикой, лечением и профилактикой заболеваний дёсен и пародонта (костей, дёсен, связочного аппарата). Это такие заболевания как пародонтит и пародонтоз и гингивит.</p>
           </li>
           <li>
             <h3>Эстетическая реставрация зубов</h3>
-            <p>Восстановление анатомической формы, цвета и функции зуба с помощью пломбировочных материалов.</p>
+            <p>Термин «реставрация» в стоматологии обозначает восстановление функций и эстетического внешнего вида зуба: цвета и анатомической формы.</p>
+            <p>Процесс эстетической реставрации зуба композитным материалом, либо керамической конструкцией (вкладкой), по сути, заключительный этап лечения стоматологических заболеваний: <a href="http://bleskstom.ru/services/stomatologiya/terapiya/karies-i-metody-lecheniya-kariesa/">кариеса</a>, <a href="http://bleskstom.ru/services/stomatologiya/terapiya/lechenie-pulpita/">пульпита</a>, <a href="http://bleskstom.ru/services/stomatologiya/terapiya/lechenie-periodontita/">периодонтита</a>. Реставрация зубов решает ряд взаимосвязанных задач, таких как:</p>
+            <ul>
+              <li>лечение зубов и окружающих тканей</li>
+              <li>реставрация эстетических параметров</li>
+              <li>восстановление биомеханических показателей прочности зубов.</li>
+            </ul>
+            <p>Использование материалов последнего поколения</p>
           </li>
           <li>
             <h3>Лазерная стоматология</h3>
-            <p>По показаниям врач может использовать лазер в лечении заболеваний дёсен. Возможность применения лазера обсуждается после осмотра.</p>
+            <ul>
+              <li>Лазерный метод считается самым безопасным. Его применяют даже во время беременности и лактации, когда любое медикаментозное или оперативное вмешательство нежелательно.</li>
+              <li>Лечение дёсен лазером абсолютно безболезненная процедура, а значит можно обойтись без применения анестезии.</li>
+              <li>Метод фотодинамической терапии зачастую позволяет обойтись без применения антибактериальных препаратов.</li>
+              <li>Лазер стимулирует регенерацию ткани, что позволяет снизить объемы предстоящего оперативного вмешательства, а то и вовсе избежать его.</li>
+              <li>Это бесконтактная лечебная процедура, поэтому возможность занесения инфекции в воспаленные очаги исключена.</li>
+            </ul>
           </li>
           <li>
-            <h3>Лазерное отбеливание Doctor Smile</h3>
-            <p>Профессиональное отбеливание зубов. На консультации врач оценивает состояние зубов и дёсен, обсуждает ожидаемый результат и возможную чувствительность.</p>
+            <h3>Лазерное отбеливание зубов</h3>
+            <p>Ключевые преимущества:</p>
+            <ul>
+              <li>«Холодное отбеливание» — лазер не повышает температуру тканей зуба, благодаря чему отсутствует риск их повреждения. Поэтому процедура считается самой щадящей, деликатной и безболезненной.</li>
+              <li>Стерильность. Антибактериальное действие лазера способствует уничтожению болезнетворной микрофлоры;</li>
+              <li>Специальный гель для снятия чувствительности исключает дискомфорт после процедуры.</li>
+              <li>Отсутствие побочных действий.</li>
+            </ul>
+            <p>Поэтому сегодня лазерное отбеливание — это самая современная технология отбеливания зубов.</p>
           </li>
         </ul>
       </div>
@@ -184,7 +220,7 @@
             </div>
           </li>
         </ul>
-        <p class="price-document"><a class="clinic-action" href="assets/clinic-documents/full-price-list.docx" download="Прейскурант Практик-Дент.docx">Полный прейскурант</a></p>
+        <p class="price-document"><a class="clinic-action" href="assets/documents/price-list.html">Полный прейскурант</a></p>
       </div>
     </section>
 
@@ -280,10 +316,9 @@
             </details>
           </article>
         </div>
-        <h3 class="team-nurses-title" id="team-nurses-title">Медицинские сёстры</h3>
-        <div class="team-grid" aria-labelledby="team-nurses-title">
+        <div class="team-grid team-grid--nurses" role="group" aria-label="Медицинские сёстры">
           <article class="team-card team-card--nurse" aria-labelledby="nurse-krivorotova">
-            <h4 class="team-card-name" id="nurse-krivorotova">Криворотова <span>Наталья Николаевна</span></h4>
+            <h3 class="team-card-name" id="nurse-krivorotova">Криворотова <span>Наталья Николаевна</span></h3>
             <p class="team-card-role">Медсестра, рентгенолаборант</p>
             <p class="team-card-accreditation">Аккредитации до <b>2030 года</b></p>
             <details class="team-profile" name="clinic-team-profiles">
@@ -301,7 +336,7 @@
             </details>
           </article>
           <article class="team-card team-card--nurse" aria-labelledby="nurse-pshenichnikova">
-            <h4 class="team-card-name" id="nurse-pshenichnikova">Пшеничникова <span>Ирина Анатольевна</span></h4>
+            <h3 class="team-card-name" id="nurse-pshenichnikova">Пшеничникова <span>Ирина Анатольевна</span></h3>
             <p class="team-card-role">Медсестра</p>
             <p class="team-card-accreditation">Аккредитация до <b>2030 года</b></p>
             <details class="team-profile" name="clinic-team-profiles">
@@ -318,32 +353,22 @@
       </div>
     </section>
 
-    <section class="section clinic-patients" id="patients" aria-labelledby="patients-title">
-      <div class="shell clinic-patients-layout">
-        <div>
+    <div class="clinic-patient-area">
+      <div class="shell clinic-patient-area-layout">
+        <section class="clinic-patients" id="patients" aria-labelledby="patients-title">
           <h2 id="patients-title">Пациентам</h2>
-          <p>Как записаться, подготовиться к визиту и узнать об условиях оказания услуг.</p>
-        </div>
-        <div class="clinic-patient-links">
-          <button type="button" data-dialog-open="patient-information" data-dialog-section="patient-appointment">Запись и подготовка к приёму</button>
-          <button type="button" data-dialog-open="patient-information" data-dialog-section="patient-paid-services">Платные медицинские услуги</button>
-          <button type="button" data-dialog-open="patient-information" data-dialog-section="patient-rights">Права и обязанности пациента</button>
-          <a href="#reviews">Отзывы пациентов</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="reviews-section" id="reviews" aria-labelledby="reviews-title">
-      <div class="shell reviews-layout">
-        <div class="reviews-content">
-          <div class="reviews-heading">
-            <div>
-              <h2 id="reviews-title">Отзывы пациентов</h2>
-              <p>Подборка отзывов из 2ГИС</p>
-            </div>
-            <a class="reviews-action" href="https://2gis.ru/novosibirsk/firm/141265770127257/tab/reviews" target="_blank" rel="noopener noreferrer" aria-label="Все отзывы в 2ГИС (откроется в новой вкладке)">Все отзывы в 2ГИС</a>
+          <div class="clinic-patient-links">
+            <a href="legal.html#patient-appointment">Запись и подготовка к приёму</a>
+            <a href="legal.html#patient-paid-services">Платные медицинские услуги</a>
+            <a href="legal.html#patient-rights">Права и обязанности пациента</a>
+            <a href="legal.html#patient-free-care">Бесплатная медицинская помощь</a>
+            <a href="legal.html#patient-standards">Стандарты и клинические рекомендации</a>
+            <a href="legal.html#patient-feedback">Обратная связь и обращения</a>
           </div>
+        </section>
 
+        <section class="reviews-section" id="reviews" aria-labelledby="reviews-title">
+          <h2 class="visually-hidden" id="reviews-title">Отзывы пациентов</h2>
           <div class="reviews-carousel" data-review-carousel role="region" aria-roledescription="карусель" aria-labelledby="reviews-title">
           <div class="reviews-viewport" id="reviews-viewport" data-review-viewport tabindex="0" aria-label="Отзывы пациентов. Листайте стрелками влево и вправо">
             <div class="reviews-track">
@@ -508,25 +533,12 @@
           </article>
             </div>
           </div>
-          <div class="reviews-controls" data-review-controls hidden>
-            <button class="review-arrow" type="button" data-review-prev aria-label="Предыдущий отзыв" aria-controls="reviews-viewport"><span aria-hidden="true">←</span></button>
-            <button class="review-arrow" type="button" data-review-next aria-label="Следующий отзыв" aria-controls="reviews-viewport"><span aria-hidden="true">→</span></button>
+            <p class="review-announcement" data-review-status aria-live="off" aria-atomic="true">Марина Мещенко</p>
           </div>
-            <p class="review-announcement" data-review-status aria-live="polite" aria-atomic="true">Марина Мещенко</p>
-          </div>
-        </div>
-        <aside class="clinic-location" id="clinic-location" aria-labelledby="clinic-location-title">
-          <h3 id="clinic-location-title">Как добраться</h3>
-          <address>с. Криводановка, территория Микрорайон, д.&nbsp;35, 1-й этаж</address>
-          <iframe
-            src="https://yandex.ru/map-widget/v1/?ll=82.649185%2C55.082776&amp;z=17&amp;pt=82.649185%2C55.082776%2Cpm2rdm&amp;l=map"
-            title="Яндекс Карты — расположение клиники «Практик Дент»"
-            loading="lazy"
-            referrerpolicy="strict-origin-when-cross-origin"></iframe>
-          <a class="reviews-action" href="https://2gis.ru/novosibirsk/directions/points/%7C82.649185%2C55.082776%3B141265770127257" target="_blank" rel="noopener noreferrer">Построить маршрут в 2ГИС</a>
-        </aside>
+          <a class="reviews-action reviews-all-link" href="https://2gis.ru/novosibirsk/firm/141265770127257/tab/reviews" target="_blank" rel="noopener noreferrer" aria-label="Все отзывы в 2ГИС (откроется в новой вкладке)">Все отзывы в 2ГИС</a>
+        </section>
       </div>
-    </section>
+    </div>
 
     <aside class="medical-warning" aria-label="Предупреждение о медицинских услугах">
       <div class="shell">Имеются противопоказания. Необходима консультация специалиста.</div>
@@ -536,9 +548,9 @@
 
   <footer class="site-footer" id="contacts">
     <div class="shell footer-main">
-      <h2>Контакты</h2>
       <div class="footer-details">
-        <div class="footer-column">
+        <h2>Контакты</h2>
+        <div class="footer-column footer-contact-info">
           <a class="brand brand-footer" href="#top" aria-label="Практик Дент — на главную">
             <img class="brand-mark" src="assets/logo.svg" width="38" height="38" alt="">
             <span class="brand-copy"><b>Практик Дент</b></span>
@@ -552,28 +564,28 @@
             <a class="clinic-email" href="mailto:svetaslav2@yandex.ru">svetaslav2@yandex.ru</a>
           </div>
         </div>
-        <div class="footer-column">
-          <h3 class="footer-heading">Адрес клиники</h3>
+        <div class="footer-column footer-address">
+          <h3>Адрес клиники</h3>
           <address class="contact-address">630511, Новосибирская область, Новосибирский район, с. Криводановка, Микрорайон, д.&nbsp;35, помещения&nbsp;1–4, первый этаж</address>
-          <a href="https://2gis.ru/novosibirsk/firm/141265770127257" target="_blank" rel="noopener noreferrer">Схема проезда в 2ГИС</a>
         </div>
-        <div class="footer-column">
-          <h3 class="footer-heading">Режим работы</h3>
-          <dl class="contact-hours" aria-label="Режим работы">
-            <div><dt>Будние дни</dt><dd>09:00–20:00</dd></div>
-            <div><dt>Суббота</dt><dd>09:00–18:00</dd></div>
-            <div><dt>Воскресенье</dt><dd>Выходной</dd></div>
-          </dl>
-        </div>
+        <aside class="clinic-location" id="clinic-location" aria-label="Карта проезда">
+          <iframe
+            src="https://yandex.ru/map-widget/v1/?ll=82.649185%2C55.082776&amp;z=17&amp;pt=82.649185%2C55.082776%2Cpm2rdm&amp;l=map"
+            title="Яндекс Карты — расположение клиники «Практик Дент»"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <a class="reviews-action" href="https://2gis.ru/novosibirsk/directions/points/%7C82.649185%2C55.082776%3B141265770127257" target="_blank" rel="noopener noreferrer">Построить маршрут в 2ГИС</a>
+        </aside>
       </div>
 
-      <nav class="footer-documents" aria-label="Информация для пациентов и документы клиники">
+      <nav class="footer-documents" aria-label="Разделы сайта">
+        <a class="text-control" href="#top">Главная</a>
+        <a class="text-control" href="#about">О клинике</a>
+        <a class="text-control" href="#service-directions">Услуги</a>
+        <a class="text-control" href="#team">Наши специалисты</a>
+        <a class="text-control" href="#patients">Пациентам</a>
         <a class="text-control" href="legal.html">Правовая информация</a>
-        <button class="text-control" type="button" data-dialog-open="patient-information" aria-haspopup="dialog" aria-controls="patient-information">Пациентам</button>
-        <a class="text-control" href="legal.html#organization">Сведения об организации</a>
-        <a class="text-control" href="legal.html#licenses">Лицензии</a>
-        <a class="text-control" href="legal.html#laws">Нормативно-правовые документы</a>
-        <a class="text-control" href="legal.html#authorities">Контролирующие органы</a>
+        <a class="text-control" href="#contacts">Контакты</a>
       </nav>
     </div>
     <div class="shell footer-bottom">
@@ -599,11 +611,8 @@
             <div><dt>КПП</dt><dd>543301001</dd></div>
             <div><dt>Дата государственной регистрации</dt><dd>21 июля 2006 года</dd></div>
             <div><dt>Директор</dt><dd>Страхова Светлана Николаевна</dd></div>
-            <div><dt>Учредитель / единственный участник</dt><dd>Страхова Светлана Николаевна, доля 100%</dd></div>
-            <div><dt>Юридический адрес</dt><dd>630511, Новосибирская область, Новосибирский район, с. Криводановка, тер. Микрорайон, д.&nbsp;35, кв.&nbsp;53</dd></div>
+            <div><dt>Юридический адрес</dt><dd>630511, Новосибирская область, Новосибирский район, с. Криводановка, тер. Микрорайон, д.&nbsp;35</dd></div>
           </dl>
-          <p class="registry-verification">Сведения проверены по выпискам ЕГРЮЛ и реестра лицензий от 15 октября 2026 года. В ЕГРЮЛ последнее обозначение адреса указано как «53», в реестре лицензий — «кв. 53».</p>
-          <p><a href="https://egrul.nalog.ru/" target="_blank" rel="noopener noreferrer">Проверить сведения в ЕГРЮЛ ФНС</a></p>
           <button class="text-control" type="button" data-dialog-open="licenses">Лицензия и документы</button>
         </article>
         <article class="clinic-information-card">
@@ -614,73 +623,6 @@
           <p>Электронная почта:<br><a href="mailto:svetaslav2@yandex.ru">svetaslav2@yandex.ru</a></p>
         </article>
       </div>
-    </div>
-  </dialog>
-
-  <dialog class="information-dialog reading-dialog" id="patient-information" aria-labelledby="patient-information-title">
-    <div class="dialog-header"><h2 id="patient-information-title">Информация для пациентов</h2><button class="dialog-close" type="button" data-dialog-close aria-label="Закрыть информацию для пациентов" autofocus>×</button></div>
-    <div class="dialog-content information-prose">
-      <nav class="patient-topic-links" aria-label="Темы для пациентов">
-        <button class="text-control" type="button" data-dialog-open="patient-information" data-dialog-section="patient-appointment">Запись и подготовка к приёму</button>
-        <button class="text-control" type="button" data-dialog-open="patient-information" data-dialog-section="patient-paid-services">Платные медицинские услуги</button>
-        <button class="text-control" type="button" data-dialog-open="patient-information" data-dialog-section="patient-rights">Права и обязанности пациента</button>
-        <button class="text-control" type="button" data-dialog-open="patient-information" data-dialog-section="patient-free-care">Бесплатная медицинская помощь</button>
-        <button class="text-control" type="button" data-dialog-open="patient-information" data-dialog-section="patient-standards">Стандарты и рекомендации</button>
-        <button class="text-control" type="button" data-dialog-open="patient-information" data-dialog-section="patient-feedback">Обратная связь</button>
-      </nav>
-      <section id="patient-appointment" data-search-topic>
-        <h3>Запись и подготовка к приёму</h3>
-        <p>Запись на первичный приём осуществляется по телефонам <a href="tel:+73832975063">+7 (383) 297-50-63</a> и <a href="tel:+79537854003">+7 (953) 785-40-03</a>. При звонке можно уточнить специалиста, доступное время и организационные вопросы.</p>
-        <p>Если назначено диагностическое исследование, заранее уточните у доктора требования к подготовке именно к этому исследованию. Общая информация на сайте не заменяет индивидуальные назначения специалиста.</p>
-        <p>На этом сайте нет формы заявки, онлайн-оплаты или дистанционного заключения договора.</p>
-      </section>
-      <section id="patient-paid-services" data-search-topic>
-        <h3>Платные медицинские услуги</h3>
-        <p>На сайте представлены направления: профессиональная гигиена зубов с AirFlow, лечение кариеса, периодонтита и пульпита, протезирование. <a href="#services" data-close-dialog-navigation>Посмотреть опубликованные услуги и цены</a>.</p>
-        <p><a href="assets/clinic-documents/full-price-list.docx" download="Прейскурант Практик-Дент.docx">Скачать полный прейскурант клиники (DOCX)</a>.</p>
-        <h4>Общие правила предоставления платных услуг</h4>
-        <p>Платные медицинские услуги оказываются на основании письменного договора. До его заключения пациенту предоставляют информацию об исполнителе, услугах, стоимости и условиях оказания помощи, в том числе о возможности бесплатной помощи по программе государственных гарантий.</p>
-        <p>Услуги, стоимость, сроки и порядок оплаты согласовываются в договоре. Дополнительные платные вмешательства, не предусмотренные договором, требуют согласия пациента. По требованию составляется смета; факт оплаты подтверждается установленным документом.</p>
-        <p>Это справочная информация о федеральных правилах, а не утверждённое локальное положение или образец договора клиники.</p>
-        <p><a href="https://publication.pravo.gov.ru/document/0001202606010083" target="_blank" rel="noopener noreferrer">Правила предоставления платных медицинских услуг — постановление Правительства РФ от 30.05.2026 № 659</a></p>
-      </section>
-      <section id="patient-rights" data-search-topic>
-        <h3>Права и обязанности пациента</h3>
-        <ul>
-          <li>Выбирать врача и медицинскую организацию в порядке, установленном законом.</li>
-          <li>Получать понятную информацию о здоровье, вариантах вмешательства и своих правах.</li>
-          <li>Давать информированное добровольное согласие на вмешательство или отказываться от него с учётом предусмотренных законом исключений.</li>
-          <li>Получать медицинские документы и защиту сведений, составляющих врачебную тайну.</li>
-          <li>Обращаться за защитой своих прав и возмещением причинённого вреда в установленном порядке.</li>
-        </ul>
-        <p>Пациент обязан заботиться о сохранении здоровья, соблюдать назначенный режим лечения и правила поведения в медицинской организации.</p>
-        <p><a href="https://minzdrav.gov.ru/documents/7025-federalnyy-zakon-" target="_blank" rel="noopener noreferrer">Глава 4 Федерального закона № 323-ФЗ — полный перечень прав и обязанностей</a></p>
-      </section>
-      <section id="patient-free-care" data-search-topic>
-        <h3>Бесплатная медицинская помощь</h3>
-        <p>Граждане имеют право на медицинскую помощь без взимания платы в объёме, предусмотренном федеральной и территориальной программами государственных гарантий. Порядок обращения, перечень участвующих организаций и условия ОМС можно уточнить в своей страховой медицинской организации или ТФОМС Новосибирской области.</p>
-        <ul>
-          <li><a href="https://static.government.ru/media/files/jOaAAOJdAT8F5J1VmdvrzeTkw5huazYr.pdf" target="_blank" rel="noopener noreferrer">Программа государственных гарантий на 2026 год и плановый период 2027–2028 годов</a></li>
-          <li><a href="https://www.novofoms.ru/about_system_OMC/index.php" target="_blank" rel="noopener noreferrer">Территориальная программа Новосибирской области</a></li>
-          <li>Контакт-центр ОМС Новосибирской области: <a href="tel:88002221515">8 (800) 222-15-15</a>.</li>
-        </ul>
-        <p>Эта информация о программе государственных гарантий сама по себе не означает участие ООО «Практик-дент» в ОМС.</p>
-      </section>
-      <section id="patient-standards" data-search-topic>
-        <h3>Стандарты и клинические рекомендации</h3>
-        <p>Официальные документы доступны в государственных источниках. Применимые к конкретному случаю рекомендации и стандарты определяет специалист.</p>
-        <ul>
-          <li><a href="https://pravo.gov.ru/" target="_blank" rel="noopener noreferrer">Официальный интернет-портал правовой информации — стандарты медицинской помощи и правовые акты</a></li>
-          <li><a href="https://cr.minzdrav.gov.ru/" target="_blank" rel="noopener noreferrer">Рубрикатор клинических рекомендаций Минздрава России</a></li>
-        </ul>
-      </section>
-      <section id="patient-feedback" data-search-topic>
-        <h3>Обратная связь и обращения</h3>
-        <p>Направить обращение в клинику можно на <a href="mailto:svetaslav2@yandex.ru">svetaslav2@yandex.ru</a> или уточнить порядок обращения по телефону <a href="tel:+73832975063">+7 (383) 297-50-63</a>.</p>
-        <p>Не отправляйте медицинские документы и другие чувствительные сведения в обычном электронном письме без предварительного согласования безопасного способа передачи.</p>
-        <p><a href="https://2gis.ru/novosibirsk/firm/141265770127257/tab/reviews" target="_blank" rel="noopener noreferrer">Открыть отзывы и оставить мнение о клинике в 2ГИС</a></p>
-        <button class="text-control" type="button" data-dialog-open="authorities">Адреса и телефоны контролирующих органов</button>
-      </section>
     </div>
   </dialog>
 
@@ -701,7 +643,7 @@
         <h3>1. Оператор и область применения</h3>
         <p>Настоящая политика относится к информационному сайту Общества с ограниченной ответственностью «Практик-дент», ОГРН 1065475023371, ИНН 5433164216, КПП 543301001 (далее — Клиника). Директор — Страхова Светлана Николаевна.</p>
         <p>Сайт: <a href="https://praktik-dent-7k4m.slpspid.chatgpt.site/">praktik-dent-7k4m.slpspid.chatgpt.site</a>. Контакт по вопросам конфиденциальности: <a href="mailto:svetaslav2@yandex.ru">svetaslav2@yandex.ru</a>.</p>
-        <p>Юридический адрес: 630511, Новосибирская область, Новосибирский район, с. Криводановка, тер. Микрорайон, д.&nbsp;35, кв.&nbsp;53.</p>
+        <p>Юридический адрес: 630511, Новосибирская область, Новосибирский район, с. Криводановка, тер. Микрорайон, д.&nbsp;35.</p>
         <p>Адрес оказания медицинских услуг по реестру лицензий: 630511, Новосибирская область, Новосибирский район, с. Криводановка, Микрорайон, д.&nbsp;35, помещения&nbsp;1–4, первый этаж. Он не подменяет юридический или почтовый адрес оператора.</p>
         <p>Область действия политики ограничена этим информационным сайтом. Документ не описывает всю обработку данных пациентов и работников Клиникой и не заменяет её общую политику, документы о медицинской помощи и врачебной тайне.</p>
       </section>
@@ -754,7 +696,7 @@
       <label for="accessible-size">Размер текста<select id="accessible-size"><option value="18">Крупный — 18 пикселей</option><option value="22">Очень крупный — 22 пикселя</option><option value="26">Максимальный — 26 пикселей</option></select></label>
       <label for="accessible-theme">Цветовая схема<select id="accessible-theme"><option value="paper">Чёрный текст на белом</option><option value="dark">Белый текст на чёрном</option><option value="warm">Чёрный текст на светло-жёлтом</option></select></label>
       <label class="setting-check"><input type="checkbox" id="accessible-images" checked> Показывать изображения</label>
-      <label class="setting-check"><input type="checkbox" id="accessible-motion"> Остановить смену фотографий на главной</label>
+      <label class="setting-check"><input type="checkbox" id="accessible-motion"> Остановить смену фотографий и отзывов</label>
       <button class="button button-outline" type="button" id="accessible-reset">Вернуть обычную версию</button>
       <p>Настройки сохраняются только в этом браузере. Можно также использовать масштаб браузера и навигацию клавишей Tab.</p>
     </div>
@@ -783,7 +725,7 @@
           <li><a href="#team" data-close-dialog-navigation>Наши специалисты</a></li>
           <li><a href="#patients" data-close-dialog-navigation>Пациентам</a></li>
           <li><a href="#reviews" data-close-dialog-navigation>Отзывы пациентов</a></li>
-          <li><a href="#clinic-location" data-close-dialog-navigation>Как добраться</a></li>
+          <li><a href="#clinic-location" data-close-dialog-navigation>Карта проезда</a></li>
           <li><a href="#contacts" data-close-dialog-navigation>Контакты и режим работы</a></li>
         </ul>
       </section>
@@ -793,10 +735,9 @@
           <li><a href="legal.html">Правовая информация</a></li>
           <li><a href="legal.html#clinic-documents">Правовая информация клиники</a></li>
           <li><a href="legal.html#authorities">Контролирующие органы</a></li>
-          <li><a href="legal.html#organization">Сведения о клинике</a></li>
+          <li><a href="legal.html#organization">Реквизиты и контакты клиники</a></li>
           <li><a href="legal.html#licenses">Лицензия</a></li>
           <li><a href="legal.html#patient-information">Информация для пациентов</a></li>
-          <li><a href="legal.html#related-resources">Дополнительные ресурсы</a></li>
           <li><a href="legal.html#reception">Приём граждан</a></li>
         </ul>
       </section>
@@ -819,6 +760,7 @@
     <div class="dialog-content">
       <h3 class="legal-group-title">Основные действующие документы и официальные источники</h3>
       <div class="legal-document-grid current-documents">
+        <a class="legal-document" href="https://publication.pravo.gov.ru/document/0001202512240041" target="_blank" rel="noopener noreferrer"><span>Перечень лекарственных препаратов</span><small>Распоряжение от 18.12.2025 № 3867-р</small></a>
         <a class="legal-document" href="https://publication.pravo.gov.ru/document/0001202504110006" target="_blank" rel="noopener noreferrer"><span>Приказ Минздрава России от 13.03.2025 № 118н — требования к информации на сайтах медицинских организаций</span><small>Действует с 01.09.2025</small></a>
         <a class="legal-document" href="https://publication.pravo.gov.ru/document/0001202606010083" target="_blank" rel="noopener noreferrer"><span>Постановление Правительства РФ от 30.05.2026 № 659 — правила предоставления платных медицинских услуг</span><small>Действует с 01.09.2026</small></a>
         <a class="legal-document" href="https://static.government.ru/media/files/jOaAAOJdAT8F5J1VmdvrzeTkw5huazYr.pdf" target="_blank" rel="noopener noreferrer"><span>Программа государственных гарантий бесплатного оказания медицинской помощи на 2026 год и плановый период 2027–2028 годов</span><small>Постановление от 29.12.2025 № 2188</small></a>
@@ -826,25 +768,6 @@
         <a class="legal-document" href="https://minzdrav.gov.ru/documents/7025-federalnyy-zakon-" target="_blank" rel="noopener noreferrer"><span>Федеральный закон № 323-ФЗ «Об основах охраны здоровья граждан в Российской Федерации»</span><small>Официальный сайт Минздрава России</small></a>
         <a class="legal-document" href="https://cr.minzdrav.gov.ru/" target="_blank" rel="noopener noreferrer"><span>Рубрикатор клинических рекомендаций</span><small>Официальный сервис Минздрава России</small></a>
       </div>
-      <details class="legal-archive"><summary>Ранее предоставленный перечень, включая архивные документы</summary>
-      <div class="legal-document-grid">
-        <a class="legal-document" href="https://publication.pravo.gov.ru/Document/View/0001202212310044" target="_blank" rel="noopener noreferrer"><span>О ПРОГРАММЕ ГОСУДАРСТВЕННЫХ ГАРАНТИЙ БЕСПЛАТНОГО ОКАЗАНИЯ ГРАЖДАНАМ МЕДИЦИНСКОЙ ПОМОЩИ НА 2023 ГОД И НА ПЛАНОВЫЙ ПЕРИОД 2024 И 2025 ГОДОВ</span><small>Архив · 2023–2025</small></a>
-        <a class="legal-document" href="https://www.consultant.ru/cons/cgi/online.cgi?base=LAW&amp;dst=100365&amp;n=433294&amp;req=doc" target="_blank" rel="noopener noreferrer"><span>Закон Российской Федерации от 07.02.1992 № 2300-1 (ред. от 05.12.2022). "О защите прав потребителей"</span><small>Редакция 2022 года</small></a>
-        <a class="legal-document" href="https://minzdrav.gov.ru/documents/7025-federalnyy-zakon-" target="_blank" rel="noopener noreferrer"><span>Федеральный закон №323-ФЗ от 21.11.2011г. "Об основах охраны здоровья граждан в Российской Федерации"</span></a>
-        <a class="legal-document" href="https://publication.pravo.gov.ru/Document/0001202305120025" target="_blank" rel="noopener noreferrer"><span>Постановление Правительства РФ от 11.05.2023 № 736 "Об утверждении Правил предоставления медицинскими организациями платных медицинских услуг"</span><small>Архивные правила до 01.09.2026</small></a>
-        <a class="legal-document" href="https://sfr.gov.ru/order/individual_records~1561" target="_blank" rel="noopener noreferrer"><span>Федеральный закон Российской Федерации от 29.11.2010 г. N 326-ФЗ. "Об обязательном медицинском страховании в Российской Федерации"</span></a>
-        <a class="legal-document" href="https://publication.pravo.gov.ru/Document/View/0001201502260018" target="_blank" rel="noopener noreferrer"><span>Приказ Министерства здравоохранения №956н от 30.12.2014г. "Об информации необходимой для проведения независимой оценки качества оказания услуг"</span><small>Утратил силу с 01.09.2025</small></a>
-        <a class="legal-document" href="https://minzdrav.gov.ru/documents/7025-federalnyy-zakon-" target="_blank" rel="noopener noreferrer"><span>Права и обязанности граждан в сфере охраны здоровья</span><small>Глава 4 Федерального закона №323-ФЗ</small></a>
-        <a class="legal-document" href="https://publication.pravo.gov.ru/Document/View/0001202105140041" target="_blank" rel="noopener noreferrer"><span>Приказ Министерства здравоохранения РФ №231н от 19.03.2021г. "Об утверждении порядка проведения контроля объемов, сроков, качества и условий предоставления медицинской помощи по обязательному медицинскому страхованию застрахованным лицам, а также ее финансового обеспечения"</span></a>
-        <a class="legal-document" href="https://www.consultant.ru/document/cons_doc_LAW_4208/a961b7ed73c85af1c8f4e9e0cd69400c17bef992/" target="_blank" rel="noopener noreferrer"><span>Перечень групп населения, при амбулаторном лечении которых лекарственные средства отпускаются по рецептам врачей с 50-процентной скидкой со свободных цен</span></a>
-        <a class="legal-document" href="https://www.consultant.ru/document/cons_doc_LAW_4208/" target="_blank" rel="noopener noreferrer"><span>Постановление Правительства РФ от 30.07.1994г. №890. "О государственной поддержке развития медицинской промышленности и улучшении обеспечения населения и учреждений здравоохранения лекарственными средствами и изделиями медицинского назначения"</span></a>
-        <a class="legal-document" href="https://www.consultant.ru/document/cons_doc_LAW_4208/" target="_blank" rel="noopener noreferrer"><span>Перечень групп населения и категорий заболеваний, при амбулаторном лечении которых лекарственные средства и изделия медицинского назначения отпускаются по рецептам врачей бесплатно</span><small>Приложение №1 к постановлению №890</small></a>
-        <a class="legal-document" href="https://roszdravnadzor.gov.ru/drugs/monitoringzhnvlp/documents/64966" target="_blank" rel="noopener noreferrer"><span>Распоряжение Правительства РФ от 12.10.2019г. №2406-р. Перечень жизненно необходимых и важнейших лекарственных препаратов для медицинского применения</span><small>Архивный документ</small></a>
-        <a class="legal-document" href="https://roszdravnadzor.gov.ru/drugs/monitoringzhnvlp/documents/64966" target="_blank" rel="noopener noreferrer"><span>Перечень жизненно необходимых и важнейших лекарственных препаратов для медицинского применения</span><small>Приложение №1 к распоряжению №2406-р · архив</small></a>
-        <a class="legal-document" href="https://roszdravnadzor.gov.ru/drugs/monitoringzhnvlp/documents/64966" target="_blank" rel="noopener noreferrer"><span>Перечень лекарственных препаратов для медицинского применения, в том числе лекарственных препаратов для медицинского применения, назначаемых по решению врачебных комиссий медицинских организаций</span><small>Приложение №2 к распоряжению №2406-р · архив</small></a>
-        <a class="legal-document" href="https://roszdravnadzor.gov.ru/drugs/monitoringzhnvlp/documents/64966" target="_blank" rel="noopener noreferrer"><span>Минимальный ассортимент лекарственных препаратов, необходимых для оказания медицинской помощи</span><small>Приложение №4 к распоряжению №2406-р · архив</small></a>
-      </div>
-      </details>
     </div>
   </dialog>
 
@@ -859,43 +782,15 @@
           <p class="license-status">Лицензия действует · бессрочно</p>
           <h3>Выписка из реестра лицензий</h3>
           <p>Официальная выписка Росздравнадзора с QR-кодом и электронной подписью. Сведения по состоянию на 15 октября 2026 года.</p>
-          <a class="button button-primary" href="assets/licenses/registry-extract-2026-10-15.pdf" target="_blank" rel="noopener noreferrer">Открыть выписку (PDF)</a>
-          <p><a href="assets/licenses/registry-extract-2026-10-15.pdf.sig" download>Скачать электронную подпись (.sig)</a></p>
+          <a class="button button-primary" href="assets/clinic-documents/previews/registry-extract.html">Открыть выписку</a>
         </div>
-        <a class="license-qr" href="assets/licenses/registry-extract-2026-10-15.pdf" target="_blank" rel="noopener noreferrer" aria-label="QR-код из официальной выписки — открыть PDF">
+        <a class="license-qr" href="assets/clinic-documents/previews/registry-extract.html" aria-label="QR-код из официальной выписки — открыть выписку">
           <img src="assets/licenses/registry-qr-2026-10-15.png" width="90" height="90" alt="QR-код из официальной выписки Росздравнадзора">
           <span>QR-код из выписки</span>
         </a>
       </div>
-      <dl class="license-facts">
-        <div><dt>Реестровый номер</dt><dd>Л041-01125-54/00298309</dd></div>
-        <div><dt>Дата предоставления лицензии</dt><dd>20 апреля 2015 года</dd></div>
-        <div><dt>Лицензирующий орган по выписке</dt><dd>Федеральная служба по надзору в сфере здравоохранения</dd></div>
-        <div><dt>Последнее изменение по выписке</dt><dd>Приказ № 6929 от 29 июля 2022 года</dd></div>
-      </dl>
-      <details class="license-services">
-        <summary>Адрес деятельности и лицензированные работы</summary>
-        <p>630511, Новосибирская область, Новосибирский район, с. Криводановка, Микрорайон, дом 35, помещения 1–4, первый этаж.</p>
-        <ul><li>Рентгенология.</li><li>Сестринское дело.</li><li>Ортодонтия.</li><li>Стоматология ортопедическая.</li><li>Стоматология терапевтическая.</li><li>Экспертиза качества медицинской помощи.</li></ul>
-        <p>Условия и виды помощи для этих работ указаны в полной выписке.</p>
-      </details>
       <p class="license-registry-link"><a href="https://roszdravnadzor.gov.ru/services/licenses" target="_blank" rel="noopener noreferrer">Сервис реестра лицензий Росздравнадзора</a></p>
-      <h3 class="legal-group-title">Бумажные документы 2015 года</h3>
-      <p>Лицензия № ЛО-54-01-003247 от 20 апреля 2015 года, выданная Министерством здравоохранения Новосибирской области. Оригинальные сканы сохранены без изменений.</p>
-      <div class="license-grid">
-        <figure>
-          <a href="assets/licenses/license-front.png?v=full" target="_blank" rel="noopener noreferrer" aria-label="Лицензия, лицевая сторона — открыть исходное изображение"><img src="assets/licenses/license-front.png?v=full" width="469" height="667" alt="Лицевая сторона лицензии ООО Практик-дент № ЛО-54-01-003247 от 20 апреля 2015 года" loading="lazy"></a>
-          <figcaption><span>Лицензия · лицевая сторона</span><a href="assets/licenses/license-front.png?v=full" target="_blank" rel="noopener noreferrer">Открыть оригинал ↗</a></figcaption>
-        </figure>
-        <figure>
-          <a href="assets/licenses/license-back.png?v=full" target="_blank" rel="noopener noreferrer" aria-label="Лицензия, оборотная сторона — открыть исходное изображение"><img src="assets/licenses/license-back.png?v=full" width="470" height="666" alt="Оборотная сторона лицензии ООО Практик-дент" loading="lazy"></a>
-          <figcaption><span>Лицензия · оборотная сторона</span><a href="assets/licenses/license-back.png?v=full" target="_blank" rel="noopener noreferrer">Открыть оригинал ↗</a></figcaption>
-        </figure>
-        <figure>
-          <a href="assets/licenses/license-appendix.png?v=full" target="_blank" rel="noopener noreferrer" aria-label="Приложение к лицензии — открыть исходное изображение"><img src="assets/licenses/license-appendix.png?v=full" width="462" height="666" alt="Приложение №1 к лицензии ООО Практик-дент" loading="lazy"></a>
-          <figcaption><span>Приложение №1 к лицензии</span><a href="assets/licenses/license-appendix.png?v=full" target="_blank" rel="noopener noreferrer">Открыть оригинал ↗</a></figcaption>
-        </figure>
-      </div>
+      <p class="license-registry-link"><a href="assets/clinic-documents/previews/license-2015.html">Лицензия № ЛО-54-01-003247 от 20 апреля 2015 года</a></p>
     </div>
   </dialog>
 

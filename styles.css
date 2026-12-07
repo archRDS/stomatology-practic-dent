@@ -747,7 +747,6 @@ details[open] > summary::before { transform: rotate(45deg); }
 .team-card-details ul { margin: 0; padding-left: 18px; }
 .team-card-details li + li { margin-top: 8px; }
 .team-card-details p { margin: 0 0 8px; }
-.team-nurses-title { margin: 48px 0 24px; font-size: 28px; font-weight: 500; letter-spacing: -0.025em; }
 
 @media (max-width: 960px) {
   .team-card { flex-basis: calc((100% - 20px) / 2); }
@@ -757,7 +756,6 @@ details[open] > summary::before { transform: rotate(45deg); }
   .team-section h2 { margin-bottom: 28px; }
   .team-card { flex-basis: 100%; padding: 24px; }
   .team-card-role { min-height: 0; }
-  .team-nurses-title { margin-top: 36px; font-size: 25px; }
   .price-document { padding-inline: 20px; }
 }
 
@@ -875,25 +873,6 @@ details[open] > summary::before { transform: rotate(45deg); }
 .reviews-section {
   padding-block: 72px;
   background: var(--blue-pale);
-}
-
-.reviews-heading {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 32px;
-}
-
-.reviews-heading h2 {
-  margin: 0;
-  font-size: var(--text-heading);
-}
-
-.reviews-heading p {
-  margin: 12px 0 0;
-  color: var(--ink-soft);
-  font-size: var(--text-body);
 }
 
 .reviews-action {
@@ -1032,44 +1011,6 @@ details[open] > summary::before { transform: rotate(45deg); }
   text-decoration-color: currentColor;
 }
 
-.reviews-controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  margin: 18px auto 0;
-}
-
-.reviews-controls[hidden] {
-  display: none;
-}
-
-.review-arrow {
-  display: grid;
-  width: 44px;
-  height: 44px;
-  place-items: center;
-  padding: 0 0 2px;
-  border: 1px solid rgba(23, 99, 173, 0.2);
-  border-radius: 50%;
-  color: var(--blue-deep);
-  background: var(--white);
-  font-size: 24px;
-  line-height: 1;
-  cursor: pointer;
-  transition: background-color 0.35s ease, color 0.35s ease;
-}
-
-.review-arrow:hover:not(:disabled) {
-  color: var(--white);
-  background: var(--blue-deep);
-}
-
-.review-arrow:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-
 .review-announcement {
   position: absolute;
   width: 1px;
@@ -1123,12 +1064,6 @@ details[open] > summary::before { transform: rotate(45deg); }
   font-size: var(--text-body);
   font-weight: 600;
   line-height: var(--line-body);
-}
-
-.footer-heading {
-  display: flex;
-  align-items: center;
-  min-height: 38px;
 }
 
 .footer-column a {
@@ -1570,10 +1505,8 @@ body.dialog-open {
   .blank-team { min-height: auto; grid-template-columns: repeat(2, 1fr); }
   .blank-team > div { min-height: 260px; }
   .reviews-section { padding-block: 48px; }
-  .reviews-heading { flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 24px; }
   .review-card { min-height: 360px; padding: 24px; }
   .footer-details { grid-template-columns: 1fr; }
-  .footer-heading { min-height: 0; }
   .footer-bottom { padding-block: 12px; }
   .footer-bottom > :first-child { flex-basis: 100%; }
   .information-dialog { width: calc(100% - 24px); max-height: calc(100dvh - 24px); border-radius: 18px; }
@@ -1631,8 +1564,8 @@ body.dialog-open {
 .clinic-requisites dt { color: var(--ink-soft); font-size: 14px; }
 .clinic-requisites dd { margin: 4px 0 0; overflow-wrap: anywhere; }
 .registry-verification { color: var(--ink-soft); font-size: 14px; line-height: 1.6; }
-.patient-topic-links, .policy-topic-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
-.patient-topic-links .text-control, .policy-topic-links .text-control { font-size: 16px; line-height: 1.5; }
+.policy-topic-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.policy-topic-links .text-control { font-size: 16px; line-height: 1.5; }
 .policy-version { margin-bottom: 24px; color: var(--ink-soft); font-size: 15px; }
 .medical-warning { padding: 28px 0; color: var(--ink-soft); background: var(--white); font-size: 20px; line-height: 1.5; text-align: center; }
 .footer-bottom .text-control { color: inherit; font-size: inherit; }
@@ -1703,7 +1636,7 @@ body.dialog-open {
 .accessibility-mode h2 { color: inherit; font-size: 34px; line-height: 1.4; }
 .accessibility-mode h3 { color: inherit; font-size: 27px; line-height: 1.5; }
 .accessibility-mode .price-heading h2 { font-size: 34px; font-weight: 500; }
-.accessibility-mode .price-summary, .accessibility-mode .clinic-information, .accessibility-mode .patient-topic-links, .accessibility-mode .policy-topic-links, .accessibility-mode .license-facts, .accessibility-mode .site-map-links { grid-template-columns: 1fr; }
+.accessibility-mode .price-summary, .accessibility-mode .clinic-information, .accessibility-mode .policy-topic-links, .accessibility-mode .license-facts, .accessibility-mode .site-map-links { grid-template-columns: 1fr; }
 .accessibility-mode .price-amount { justify-self: start; }
 .accessibility-mode .price-summary h3 { font-size: var(--accessible-text); }
 .accessibility-mode .hero-footer { display: grid; height: auto; grid-template-columns: 1fr; gap: 12px; padding-block: 24px; }
@@ -1731,7 +1664,7 @@ body.dialog-open {
   .license-current { grid-template-columns: 1fr; gap: 24px; padding: 20px; }
   .license-current h3 { font-size: 23px; }
   .license-qr { justify-self: start; }
-  .patient-topic-links, .policy-topic-links, .license-facts, .site-map-links { grid-template-columns: 1fr; }
+  .policy-topic-links, .license-facts, .site-map-links { grid-template-columns: 1fr; }
   .reading-dialog { width: calc(100% - 24px); }
   .medical-warning { font-size: 18px; text-align: left; }
   .information-prose { font-size: 16px; }

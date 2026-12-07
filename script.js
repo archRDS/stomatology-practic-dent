@@ -2,6 +2,7 @@
   "use strict";
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const accessibleMotion = document.getElementById('accessible-motion');
 
   const navSections = Array.from(document.querySelectorAll('.clinic-nav a[href^="#"]'), (link) => ({
     link,
@@ -31,21 +32,92 @@
     window.addEventListener('scroll', updateCurrentSection, { passive: true });
   }
 
+  const servicePanels = document.querySelector('#service-directions .service-directions-grid');
+  if (servicePanels?.children.length > 1) {
+    const panels = Array.from(servicePanels.children);
+    const switcher = document.createElement('div');
+    const tabList = document.createElement('div');
+    const narrowServices = window.matchMedia('(max-width: 680px)');
+
+    switcher.className = 'service-switcher';
+    tabList.className = 'service-tablist';
+    tabList.setAttribute('role', 'tablist');
+    tabList.setAttribute('aria-labelledby', 'service-directions-title');
+    servicePanels.setAttribute('role', 'presentation');
+
+    const updateOrientation = () => {
+      tabList.setAttribute('aria-orientation', narrowServices.matches ? 'horizontal' : 'vertical');
+    };
+    narrowServices.addEventListener('change', updateOrientation);
+    updateOrientation();
+
+    const tabs = panels.map((panel, index) => {
+      const tab = document.createElement('button');
+      tab.type = 'button';
+      tab.id = 'service-tab-' + (index + 1);
+      tab.className = 'service-tab';
+      tab.textContent = panel.querySelector('h3').textContent;
+      tab.tabIndex = -1;
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-selected', 'false');
+      panel.id = 'service-panel-' + (index + 1);
+      panel.inert = true;
+      panel.tabIndex = 0;
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tab.id);
+      tab.setAttribute('aria-controls', panel.id);
+      return tab;
+    });
+
+    let activeService = -1;
+    const selectService = (index, animate = false) => {
+      if (index === activeService) return;
+      if (activeService >= 0) {
+        tabs[activeService].setAttribute('aria-selected', 'false');
+        tabs[activeService].tabIndex = -1;
+        panels[activeService].inert = true;
+        panels[activeService].removeAttribute('data-service-enter');
+      }
+      activeService = index;
+      tabs[index].setAttribute('aria-selected', 'true');
+      tabs[index].tabIndex = 0;
+      panels[index].toggleAttribute('data-service-enter', animate);
+      panels[index].inert = false;
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', event => selectService(index, event.detail > 0));
+      tab.addEventListener('keydown', event => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        const rowSize = narrowServices.matches ? 2 : 1;
+        const destination = {
+          ArrowUp: index - rowSize,
+          ArrowDown: index + rowSize,
+          ArrowLeft: index - 1,
+          ArrowRight: index + 1,
+          Home: 0,
+          End: tabs.length - 1
+        }[event.key];
+        if (destination === undefined) return;
+        event.preventDefault();
+        const next = (destination + tabs.length) % tabs.length;
+        selectService(next);
+        tabs[next].focus();
+      });
+    });
+
+    tabList.append(...tabs);
+    servicePanels.before(switcher);
+    switcher.append(tabList, servicePanels);
+    selectService(0);
+  }
+
   document.querySelectorAll("[data-review-carousel]").forEach((carousel) => {
     const viewport = carousel.querySelector("[data-review-viewport]");
     const track = carousel.querySelector(".reviews-track");
     const slides = Array.from(carousel.querySelectorAll(".review-card"));
-    const previous = carousel.querySelector("[data-review-prev]");
-    const next = carousel.querySelector("[data-review-next]");
     const status = carousel.querySelector("[data-review-status]");
-    const controls = carousel.querySelector("[data-review-controls]");
-    if (!viewport || !track || !previous || !next || !status || !controls || slides.length < 2) return;
-
-    // Older open tabs can retain the previous controls while loading new assets.
-    carousel.querySelector(".review-pagination")?.remove();
-    status.classList.add("review-announcement");
-    previous.disabled = false;
-    next.disabled = false;
+    if (!viewport || !track || !status || slides.length < 2) return;
 
     // Visual bookends keep swipes and arrow navigation continuous across the loop.
     // They are never exposed as additional reviews to assistive technology.
@@ -64,6 +136,9 @@
 
     let current = 0;
     let scrollTimer;
+    let rotationTimer;
+    let inView = false;
+    let pointerOver = false;
     let requestedPosition = null;
     const normalize = (index) => (index % slides.length + slides.length) % slides.length;
     const update = (index) => {
@@ -92,6 +167,16 @@
       });
     };
 
+    const scheduleRotation = () => {
+      window.clearTimeout(rotationTimer);
+      if (!inView || document.hidden || prefersReducedMotion.matches || accessibleMotion?.checked ||
+          pointerOver || carousel.contains(document.activeElement)) return;
+      rotationTimer = window.setTimeout(() => {
+        goTo(current + 1);
+        scheduleRotation();
+      }, 3000);
+    };
+
     const syncScroll = () => {
       if (!viewport.clientWidth) return;
       if (requestedPosition !== null && Math.abs(viewport.scrollLeft - requestedPosition * viewport.clientWidth) > 2) return;
@@ -102,8 +187,6 @@
         viewport.scrollTo({ left: (current + 1) * viewport.clientWidth, behavior: "instant" });
       }
     };
-    previous.addEventListener("click", () => goTo(current - 1));
-    next.addEventListener("click", () => goTo(current + 1));
     viewport.addEventListener("keydown", (event) => {
       if (event.altKey || event.ctrlKey || event.metaKey) return;
       const target = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: slides.length - 1 }[event.key];
@@ -116,7 +199,10 @@
       scrollTimer = window.setTimeout(syncScroll, 120);
     }, { passive: true });
     viewport.addEventListener("scrollend", syncScroll);
-    const allowNativeScroll = () => { requestedPosition = null; };
+    const allowNativeScroll = () => {
+      requestedPosition = null;
+      scheduleRotation();
+    };
     viewport.addEventListener("pointerdown", allowNativeScroll, { passive: true });
     viewport.addEventListener("wheel", allowNativeScroll, { passive: true });
     let lastWidth = 0;
@@ -127,7 +213,29 @@
       requestedPosition = null;
       viewport.scrollTo({ left: (current + 1) * width, behavior: "instant" });
     }).observe(viewport);
-    controls.hidden = false;
+    const updateFocus = () => {
+      status.setAttribute('aria-live', carousel.contains(document.activeElement) ? 'polite' : 'off');
+      scheduleRotation();
+    };
+    carousel.addEventListener('focusin', updateFocus);
+    carousel.addEventListener('focusout', () => queueMicrotask(updateFocus));
+    carousel.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse') {
+        pointerOver = true;
+        scheduleRotation();
+      }
+    });
+    carousel.addEventListener('pointerleave', () => {
+      pointerOver = false;
+      scheduleRotation();
+    });
+    accessibleMotion?.addEventListener('change', scheduleRotation);
+    prefersReducedMotion.addEventListener('change', scheduleRotation);
+    document.addEventListener('visibilitychange', scheduleRotation);
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      scheduleRotation();
+    }).observe(viewport);
     update(0);
     viewport.scrollTo({ left: viewport.clientWidth, behavior: "instant" });
   });
@@ -175,7 +283,6 @@
   const accessibleSize = document.getElementById('accessible-size');
   const accessibleTheme = document.getElementById('accessible-theme');
   const accessibleImages = document.getElementById('accessible-images');
-  const accessibleMotion = document.getElementById('accessible-motion');
   const accessibilityKey = 'praktik-dent-accessibility';
   const applyAccessibility = (persist = true) => {
     const enabled = accessibleMode.checked;
@@ -263,18 +370,32 @@
       const heading = section.querySelector('h1, h2');
       searchIndex.push({ title: heading ? searchText(heading) : 'Контакты и режим работы', text: searchText(section), target: section.id });
     });
-    document.querySelectorAll('#patient-information [data-search-topic]').forEach(section => {
-      searchIndex.push({ title: searchText(section.querySelector('h3')), text: searchText(section), dialog: 'patient-information', section: section.id });
-    });
     ['organization-information', 'legal-documents', 'licenses', 'authorities', 'privacy'].forEach(id => {
       const dialog = document.getElementById(id);
       if (dialog) searchIndex.push({ title: searchText(dialog.querySelector('h2')), text: searchText(dialog), dialog: id });
     });
-    searchInput.addEventListener('input', () => {
+    let patientSearchIndex;
+    const loadPatientTopics = () => {
+      patientSearchIndex ??= fetch('legal.html').then(async (response) => {
+        if (!response.ok) return [];
+        const legalPage = new DOMParser().parseFromString(await response.text(), 'text/html');
+        return Array.from(legalPage.querySelectorAll('#patient-information article[id]'), (entry) => ({
+          title: searchText(entry.querySelector('h3')),
+          text: searchText(entry),
+          href: `legal.html#${entry.id}`
+        }));
+      }).catch(() => []);
+      return patientSearchIndex;
+    };
+    searchInput.addEventListener('input', async () => {
       searchResults.replaceChildren();
-      const words = normalizeSearch(searchInput.value).split(' ').filter(Boolean);
+      const query = searchInput.value;
+      const words = normalizeSearch(query).split(' ').filter(Boolean);
       if (!words.length) { searchStatus.textContent = 'Поиск по разделам, услугам и документам сайта.'; return; }
-      const matches = searchIndex.filter(entry => words.every(word => normalizeSearch(entry.text).includes(word)));
+      const patientTopics = await loadPatientTopics();
+      if (searchInput.value !== query) return;
+      searchResults.replaceChildren();
+      const matches = [...searchIndex, ...patientTopics].filter(entry => words.every(word => normalizeSearch(entry.text).includes(word)));
       searchStatus.textContent = matches.length ? `Найдено разделов: ${matches.length}` : 'Ничего не найдено. Попробуйте другое слово.';
       matches.forEach(entry => {
         const item = document.createElement('li');
@@ -287,7 +408,8 @@
         excerpt.textContent = `${index ? '…' : ''}${entry.text.slice(index, index + 200)}${entry.text.length > index + 200 ? '…' : ''}`;
         button.append(title, excerpt);
         button.addEventListener('click', () => {
-          if (entry.dialog) openInformationDialog(entry.dialog, entry.section);
+          if (entry.href) window.location.assign(entry.href);
+          else if (entry.dialog) openInformationDialog(entry.dialog, entry.section);
           else {
             document.getElementById('site-search').close();
             const target = document.getElementById(entry.target);
