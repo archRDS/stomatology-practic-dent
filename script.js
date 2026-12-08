@@ -32,10 +32,13 @@
     window.addEventListener('scroll', updateCurrentSection, { passive: true });
   }
 
-  const servicePanels = document.querySelector('#service-directions .service-directions-grid');
-  if (servicePanels?.children.length > 1) {
+  const serviceSection = document.getElementById('service-directions');
+  const serviceHeading = document.getElementById('service-directions-title');
+  const servicePanels = serviceSection?.querySelector('.service-directions-grid');
+  if (serviceHeading && servicePanels?.children.length > 1) {
     const panels = Array.from(servicePanels.children);
     const switcher = document.createElement('div');
+    const navigation = document.createElement('div');
     const tabList = document.createElement('div');
     const narrowServices = window.matchMedia('(max-width: 680px)');
 
@@ -72,6 +75,7 @@
     let activeService = -1;
     const selectService = (index, animate = false) => {
       if (index === activeService) return;
+      const animateChange = animate && !prefersReducedMotion.matches && !accessibleMotion?.checked;
       if (activeService >= 0) {
         tabs[activeService].setAttribute('aria-selected', 'false');
         tabs[activeService].tabIndex = -1;
@@ -81,7 +85,7 @@
       activeService = index;
       tabs[index].setAttribute('aria-selected', 'true');
       tabs[index].tabIndex = 0;
-      panels[index].toggleAttribute('data-service-enter', animate);
+      panels[index].toggleAttribute('data-service-enter', animateChange);
       panels[index].inert = false;
     };
 
@@ -108,7 +112,8 @@
 
     tabList.append(...tabs);
     servicePanels.before(switcher);
-    switcher.append(tabList, servicePanels);
+    navigation.append(serviceHeading, tabList);
+    switcher.append(navigation, servicePanels);
     selectService(0);
   }
 
@@ -361,41 +366,25 @@
   const searchText = element => {
     const copy = element.cloneNode(true);
     copy.querySelectorAll('br').forEach(lineBreak => lineBreak.replaceWith(' '));
-    copy.querySelectorAll('[data-review-clone]').forEach(clone => clone.remove());
+    copy.querySelectorAll('#reviews, .patient-directory, .patient-topic, [data-review-clone]').forEach(clone => clone.remove());
     return copy.textContent.replace(/\s+/g, ' ').trim();
   };
   if (searchInput && searchResults && searchStatus) {
     const searchIndex = [];
-    document.querySelectorAll('main section[id], footer#contacts').forEach(section => {
-      const heading = section.querySelector('h1, h2');
-      searchIndex.push({ title: heading ? searchText(heading) : 'Контакты и режим работы', text: searchText(section), target: section.id });
+    document.querySelectorAll('main section[id], #patients .patient-directory > li[id], #patients article[id], footer section[id], footer#contacts').forEach(section => {
+      const content = section.querySelector('.footer-details') || section;
+      const heading = content.querySelector('h1, h2, h3, .patient-entry-title');
+      searchIndex.push({ title: heading ? searchText(heading) : 'Контакты и режим работы', text: searchText(content), target: section.id });
     });
     ['organization-information', 'legal-documents', 'licenses', 'authorities', 'privacy'].forEach(id => {
       const dialog = document.getElementById(id);
       if (dialog) searchIndex.push({ title: searchText(dialog.querySelector('h2')), text: searchText(dialog), dialog: id });
     });
-    let patientSearchIndex;
-    const loadPatientTopics = () => {
-      patientSearchIndex ??= fetch('legal.html').then(async (response) => {
-        if (!response.ok) return [];
-        const legalPage = new DOMParser().parseFromString(await response.text(), 'text/html');
-        return Array.from(legalPage.querySelectorAll('#patient-information article[id]'), (entry) => ({
-          title: searchText(entry.querySelector('h3')),
-          text: searchText(entry),
-          href: `legal.html#${entry.id}`
-        }));
-      }).catch(() => []);
-      return patientSearchIndex;
-    };
-    searchInput.addEventListener('input', async () => {
+    searchInput.addEventListener('input', () => {
       searchResults.replaceChildren();
-      const query = searchInput.value;
-      const words = normalizeSearch(query).split(' ').filter(Boolean);
+      const words = normalizeSearch(searchInput.value).split(' ').filter(Boolean);
       if (!words.length) { searchStatus.textContent = 'Поиск по разделам, услугам и документам сайта.'; return; }
-      const patientTopics = await loadPatientTopics();
-      if (searchInput.value !== query) return;
-      searchResults.replaceChildren();
-      const matches = [...searchIndex, ...patientTopics].filter(entry => words.every(word => normalizeSearch(entry.text).includes(word)));
+      const matches = searchIndex.filter(entry => words.every(word => normalizeSearch(entry.text).includes(word)));
       searchStatus.textContent = matches.length ? `Найдено разделов: ${matches.length}` : 'Ничего не найдено. Попробуйте другое слово.';
       matches.forEach(entry => {
         const item = document.createElement('li');
@@ -408,8 +397,7 @@
         excerpt.textContent = `${index ? '…' : ''}${entry.text.slice(index, index + 200)}${entry.text.length > index + 200 ? '…' : ''}`;
         button.append(title, excerpt);
         button.addEventListener('click', () => {
-          if (entry.href) window.location.assign(entry.href);
-          else if (entry.dialog) openInformationDialog(entry.dialog, entry.section);
+          if (entry.dialog) openInformationDialog(entry.dialog, entry.section);
           else {
             document.getElementById('site-search').close();
             const target = document.getElementById(entry.target);

@@ -4,40 +4,48 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#123f64">
-  <title>Правовая информация — Практик Дент</title>
-  <meta name="description" content="Законы и правила медицинской помощи, документы, лицензия и реквизиты клиники «Практик Дент», сайты контролирующих органов и приём граждан.">
+  <title>Общая правовая информация — Практик-дент</title>
+  <meta name="description" content="Законы и правила медицинской помощи, документы, лицензия и реквизиты клиники «Практик-дент», сайты контролирующих органов и приём граждан.">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=clinic-20261204">
-  <link rel="stylesheet" href="clinic.css?v=patient-links">
+  <link rel="stylesheet" href="clinic.css?v=legal-order">
+  <script>
+    const patientHash = window.location.hash;
+    if (/^#(?:patient-(?:information|appointment|paid-services|rights|free-care|standards|feedback)|reception)$/.test(patientHash)) {
+      const currentAnchors = {
+        '#patient-information': '#patients',
+        '#patient-appointment': '#patient-documents',
+        '#patient-rights': '#patient-documents',
+        '#patient-feedback': '#contacts'
+      };
+      window.location.replace('./' + (currentAnchors[patientHash] || patientHash));
+    }
+  </script>
   <script src="back-to-top.js" defer></script>
 </head>
 <body class="clinic-site clinic-legal-page">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
   <header class="clinic-header" id="top" tabindex="-1">
     <div class="shell clinic-masthead">
-      <a class="brand clinic-brand" href="./" aria-label="Практик Дент — на главную">
-        <img class="brand-mark" src="assets/logo.svg" width="62" height="62" alt="">
-        <span class="brand-copy"><b>Практик Дент</b><span>Стоматологическая клиника</span></span>
+      <a class="brand clinic-brand" href="./" aria-label="Практик-дент — на главную">
+        <img class="brand-mark" src="assets/logo.svg" width="140" height="140" alt="">
+        <span class="brand-copy"><b>Практик-дент</b><span>Стоматологическая клиника</span></span>
       </a>
-      <div class="masthead-contacts" aria-label="Контакты клиники">
+      <section class="masthead-contacts" aria-labelledby="masthead-booking">
+        <h2 id="masthead-booking">Записаться на прием</h2>
         <div class="masthead-phones">
-          <b><svg class="masthead-icon" aria-hidden="true"><use href="assets/contact-icons.svg#phone"></use></svg>Контакты</b>
           <a href="tel:+73832975063">+7 (383) 297-50-63</a>
           <a href="tel:+79537854003">+7 (953) 785-40-03</a>
         </div>
-        <div class="masthead-address">
-          <b><svg class="masthead-icon" aria-hidden="true"><use href="assets/contact-icons.svg#pin"></use></svg>Адрес клиники</b>
-          <address><a href="./#contacts">с. Криводановка, Микрорайон, д.&nbsp;35, 1-й этаж</a></address>
-        </div>
         <div class="masthead-schedule">
-          <b><svg class="masthead-icon" aria-hidden="true"><use href="assets/contact-icons.svg#clock"></use></svg>Режим работы</b>
-          <dl>
-            <div><dt>Пн - Пт</dt><dd>09:00–20:00</dd></div>
+          <dl aria-label="Режим работы">
+            <div><dt>Пн-Пт</dt><dd>09:00–20:00</dd></div>
             <div><dt>Суббота</dt><dd>09:00–18:00</dd></div>
             <div><dt>Воскресенье</dt><dd>Выходной</dd></div>
           </dl>
         </div>
-      </div>
+        <address class="masthead-address"><a href="./#contacts">с. Криводановка, Микрорайон, д.&nbsp;35</a></address>
+      </section>
     </div>
     <div class="clinic-navbar">
       <nav class="shell clinic-nav" aria-label="Основная навигация">
@@ -52,8 +60,8 @@
     </div>
   </header>
   <main id="main" class="shell clinic-legal">
-    <nav class="legal-breadcrumb" aria-label="Путь к странице"><a href="./">Главная</a><span aria-hidden="true"> / </span><span aria-current="page">Правовая информация</span></nav>
-    <h1>Правовая информация</h1>
+    <nav class="legal-breadcrumb" aria-label="Путь к странице"><a href="./">Главная</a><span aria-hidden="true"> / </span><span aria-current="page">Общая правовая информация</span></nav>
+    <h1>Общая правовая информация</h1>
     <section class="legal-block" id="laws" aria-label="Нормативные документы и официальные порталы">
       <ul class="legal-directory">
         <li class="legal-entry">
@@ -61,103 +69,7 @@
             <h3>Официальный интернет-портал правовой информации</h3>
           </div>
           <div class="legal-actions">
-            <a class="clinic-action legal-action" href="https://pravo.gov.ru/" target="_blank" rel="noopener noreferrer" aria-label="Читать подробнее: Официальный интернет-портал правовой информации">Читать подробнее</a>
-          </div>
-        </li>
-        <li class="legal-entry">
-          <div>
-            <h3>Официальный сайт Минздрава России</h3>
-          </div>
-          <div class="legal-actions">
-            <a class="clinic-action legal-action" href="https://minzdrav.gov.ru/" target="_blank" rel="noopener noreferrer" aria-label="Читать подробнее: Официальный сайт Минздрава России">Читать подробнее</a>
-          </div>
-        </li>
-        <li class="legal-entry">
-          <div>
-            <h3>Федеральный закон от 21.11.2011 № 323-ФЗ «Об основах охраны здоровья граждан в Российской Федерации»</h3>
-          </div>
-          <div class="legal-actions">
-            <a class="clinic-action legal-action" href="https://minzdrav.gov.ru/documents/7025-federalnyy-zakon-" target="_blank" rel="noopener noreferrer" aria-label="Читать подробнее: Федеральный закон от 21.11.2011 № 323-ФЗ «Об основах охраны здоровья граждан в Российской Федерации»">Читать подробнее</a>
-          </div>
-        </li>
-        <li class="legal-entry">
-          <div>
-            <h3>Постановление Правительства РФ от 30.05.2026 № 659 «Об утверждении Правил предоставления медицинскими организациями платных медицинских услуг»</h3>
-          </div>
-          <div class="legal-actions">
-            <a class="clinic-action legal-action" href="https://publication.pravo.gov.ru/document/0001202606010083" target="_blank" rel="noopener noreferrer" aria-label="Читать подробнее: Постановление Правительства РФ от 30.05.2026 № 659 «Об утверждении Правил предоставления медицинскими организациями платных медицинских услуг»">Читать подробнее</a>
-          </div>
-        </li>
-        <li class="legal-entry">
-          <div>
-            <h3>Закон РФ от 07.02.1992 № 2300-1 «О защите прав потребителей»</h3>
-          </div>
-          <div class="legal-actions">
-            <a class="clinic-action legal-action" href="https://pravo.gov.ru/proxy/ips/?docbody=&amp;nd=102014512" target="_blank" rel="noopener noreferrer" aria-label="Читать подробнее: Закон РФ от 07.02.1992 № 2300-1 «О защите прав потребителей»">Читать подробнее</a>
-          </div>
-        </li>
-        <li class="legal-entry">
-          <div>
-            <h3>Федеральный закон от 29.11.2010 № 326-ФЗ «Об обязательном медицинском страховании в Российской Федерации»</h3>
-          </div>
-          <div class="legal-actions">
-            <a class="clinic-action legal-action" href="https://sfr.gov.ru/order/individual_records~1561" target="_blank" rel="noopener noreferrer" aria-label="Читать подробнее: Федеральный закон от 29.11.2010 № 326-ФЗ «Об обязательном медицинском страховании в Российской Федерации»">Читать подробнее</a>
-          </div>
-        </li>
-        <li class="legal-entry">
-          <div>
-            <h3>Приказ Минздрава России от 13.03.2025 № 118н о требованиях к информации на сайтах медицинских организаций</h3>
-          </div>
-          <div class="legal-actions">
-            <a class="clinic-action legal-action" href="https://publication.pravo.gov.ru/document/0001202504110006" target="_blank" rel="noopener noreferrer" aria-label="Читать подробнее: Приказ Минздрава России от 13.03.2025 № 118н о требованиях к информации на сайтах медицинских организаций">Читать подробнее</a>
-          </div>
-        </li>
-        <li class="legal-entry">
-          <div>
-            <h3>Приказ Минздрава России от 19.03.2021 № 231н</h3>
-          </div>
-          <div class="legal-actions">
-            <a class="clinic-action legal-action" href="https://publication.pravo.gov.ru/Document/View/0001202105140041" target="_blank" rel="noopener noreferrer" aria-label="Читать подробнее: Приказ Минздрава России от 19.03.2021 № 231н">Читать подробнее</a>
-          </div>
-        </li>
-        <li class="legal-entry">
-          <div>
-            <h3>Постановление Правительства РФ от 30.07.1994 № 890 о лекарственном обеспечении населения</h3>
-          </div>
-          <div class="legal-actions">
-            <a class="clinic-action legal-action" href="https://minzdrav.gov.ru/documents/8713-postanovlenie-pravitelstva-rossiyskoy-federatsii-ot-30-iyulya-1994-g-890-o-gosudarstvennoy-podderzhke-razvitiya-meditsinskoy-promyshlennosti-i-uluchshenii-obespecheniya-naseleniya-i-uchrezhdeniy-zdravoohraneniya-lekarstvennymi-sredstvami-i-izdeliyami-meditsinskogo-naznacheniya" target="_blank" rel="noopener noreferrer" aria-label="Читать подробнее: Постановление Правительства РФ от 30.07.1994 № 890">Читать подробнее</a>
-          </div>
-        </li>
-        <li class="legal-entry">
-          <div>
-            <h3>Перечень лекарственных препаратов</h3>
-          </div>
-          <div class="legal-actions">
-            <a class="clinic-action legal-action" href="https://publication.pravo.gov.ru/document/0001202512240041" target="_blank" rel="noopener noreferrer" aria-label="Читать подробнее: Перечень лекарственных препаратов">Читать подробнее</a>
-          </div>
-        </li>
-        <li class="legal-entry">
-          <div>
-            <h3>Федеральный закон от 27.07.2006 № 152-ФЗ «О персональных данных»</h3>
-          </div>
-          <div class="legal-actions">
-            <a class="clinic-action legal-action" href="https://pravo.gov.ru/proxy/ips/?docbody=&amp;nd=102108261" target="_blank" rel="noopener noreferrer" aria-label="Читать подробнее: Федеральный закон от 27.07.2006 № 152-ФЗ «О персональных данных»">Читать подробнее</a>
-          </div>
-        </li>
-        <li class="legal-entry">
-          <div>
-            <h3>Программа государственных гарантий на 2026 год и плановый период 2027–2028 годов</h3>
-          </div>
-          <div class="legal-actions">
-            <a class="clinic-action legal-action" href="https://static.government.ru/media/files/jOaAAOJdAT8F5J1VmdvrzeTkw5huazYr.pdf" target="_blank" rel="noopener noreferrer" aria-label="Читать подробнее: Программа государственных гарантий на 2026 год и плановый период 2027–2028 годов">Читать подробнее</a>
-          </div>
-        </li>
-        <li class="legal-entry">
-          <div>
-            <h3>Территориальная программа государственных гарантий Новосибирской области</h3>
-          </div>
-          <div class="legal-actions">
-            <a class="clinic-action legal-action" href="https://www.novofoms.ru/about_system_OMC/index.php" target="_blank" rel="noopener noreferrer" aria-label="Читать подробнее: Территориальная программа государственных гарантий Новосибирской области">Читать подробнее</a>
+            <a class="legal-action" href="https://pravo.gov.ru/" target="_blank" rel="noopener noreferrer" aria-label="Перейти на сайт: Официальный интернет-портал правовой информации">Перейти на сайт</a>
           </div>
         </li>
         <li class="legal-entry">
@@ -165,7 +77,103 @@
             <h3>Рубрикатор клинических рекомендаций Минздрава России</h3>
           </div>
           <div class="legal-actions">
-            <a class="clinic-action legal-action" href="https://cr.minzdrav.gov.ru/" target="_blank" rel="noopener noreferrer" aria-label="Читать подробнее: Рубрикатор клинических рекомендаций Минздрава России">Читать подробнее</a>
+            <a class="legal-action" href="https://cr.minzdrav.gov.ru/" target="_blank" rel="noopener noreferrer" aria-label="Перейти на сайт: Рубрикатор клинических рекомендаций Минздрава России">Перейти на сайт</a>
+          </div>
+        </li>
+        <li class="legal-entry">
+          <div>
+            <h3>Федеральный закон от 21.11.2011 № 323-ФЗ «Об основах охраны здоровья граждан в Российской Федерации»</h3>
+          </div>
+          <div class="legal-actions">
+            <a class="legal-action" href="https://minzdrav.gov.ru/documents/7025-federalnyy-zakon-" target="_blank" rel="noopener noreferrer" aria-label="Перейти на сайт: Федеральный закон от 21.11.2011 № 323-ФЗ «Об основах охраны здоровья граждан в Российской Федерации»">Перейти на сайт</a>
+          </div>
+        </li>
+        <li class="legal-entry">
+          <div>
+            <h3>Постановление Правительства РФ от 30.05.2026 № 659 «Об утверждении Правил предоставления медицинскими организациями платных медицинских услуг»</h3>
+          </div>
+          <div class="legal-actions">
+            <a class="legal-action" href="https://publication.pravo.gov.ru/document/0001202606010083" target="_blank" rel="noopener noreferrer" aria-label="Перейти на сайт: Постановление Правительства РФ от 30.05.2026 № 659 «Об утверждении Правил предоставления медицинскими организациями платных медицинских услуг»">Перейти на сайт</a>
+          </div>
+        </li>
+        <li class="legal-entry">
+          <div>
+            <h3>Федеральный закон от 29.11.2010 № 326-ФЗ «Об обязательном медицинском страховании в Российской Федерации»</h3>
+          </div>
+          <div class="legal-actions">
+            <a class="legal-action" href="https://sfr.gov.ru/order/individual_records~1561" target="_blank" rel="noopener noreferrer" aria-label="Перейти на сайт: Федеральный закон от 29.11.2010 № 326-ФЗ «Об обязательном медицинском страховании в Российской Федерации»">Перейти на сайт</a>
+          </div>
+        </li>
+        <li class="legal-entry">
+          <div>
+            <h3>Приказ Минздрава России от 19.03.2021 № 231н об объемах, сроках, качестве и условиях предоставления медицинской помощи по ОМС</h3>
+          </div>
+          <div class="legal-actions">
+            <a class="legal-action" href="https://publication.pravo.gov.ru/Document/View/0001202105140041" target="_blank" rel="noopener noreferrer" aria-label="Перейти на сайт: Приказ Минздрава России от 19.03.2021 № 231н об объемах, сроках, качестве и условиях предоставления медицинской помощи по ОМС">Перейти на сайт</a>
+          </div>
+        </li>
+        <li class="legal-entry">
+          <div>
+            <h3>Постановление Правительства РФ от 30.07.1994 № 890 о лекарственном обеспечении населения</h3>
+          </div>
+          <div class="legal-actions">
+            <a class="legal-action" href="https://minzdrav.gov.ru/documents/8713-postanovlenie-pravitelstva-rossiyskoy-federatsii-ot-30-iyulya-1994-g-890-o-gosudarstvennoy-podderzhke-razvitiya-meditsinskoy-promyshlennosti-i-uluchshenii-obespecheniya-naseleniya-i-uchrezhdeniy-zdravoohraneniya-lekarstvennymi-sredstvami-i-izdeliyami-meditsinskogo-naznacheniya" target="_blank" rel="noopener noreferrer" aria-label="Перейти на сайт: Постановление Правительства РФ от 30.07.1994 № 890">Перейти на сайт</a>
+          </div>
+        </li>
+        <li class="legal-entry">
+          <div>
+            <h3>Перечень жизненно необходимых и важнейших лекарственных препаратов для медицинского применения</h3>
+          </div>
+          <div class="legal-actions">
+            <a class="legal-action" href="https://publication.pravo.gov.ru/document/0001202512240041" target="_blank" rel="noopener noreferrer" aria-label="Перейти на сайт: Перечень жизненно необходимых и важнейших лекарственных препаратов для медицинского применения">Перейти на сайт</a>
+          </div>
+        </li>
+        <li class="legal-entry">
+          <div>
+            <h3>Программа государственных гарантий на 2026 год и плановый период 2027–2028 годов</h3>
+          </div>
+          <div class="legal-actions">
+            <a class="legal-action" href="https://static.government.ru/media/files/jOaAAOJdAT8F5J1VmdvrzeTkw5huazYr.pdf" target="_blank" rel="noopener noreferrer" aria-label="Перейти на сайт: Программа государственных гарантий на 2026 год и плановый период 2027–2028 годов">Перейти на сайт</a>
+          </div>
+        </li>
+        <li class="legal-entry">
+          <div>
+            <h3>Территориальная программа государственных гарантий Новосибирской области</h3>
+          </div>
+          <div class="legal-actions">
+            <a class="legal-action" href="https://www.novofoms.ru/about_system_OMC/index.php" target="_blank" rel="noopener noreferrer" aria-label="Перейти на сайт: Территориальная программа государственных гарантий Новосибирской области">Перейти на сайт</a>
+          </div>
+        </li>
+        <li class="legal-entry">
+          <div>
+            <h3>Официальный сайт Минздрава России</h3>
+          </div>
+          <div class="legal-actions">
+            <a class="legal-action" href="https://minzdrav.gov.ru/" target="_blank" rel="noopener noreferrer" aria-label="Перейти на сайт: Официальный сайт Минздрава России">Перейти на сайт</a>
+          </div>
+        </li>
+        <li class="legal-entry">
+          <div>
+            <h3>Закон РФ от 07.02.1992 № 2300-1 «О защите прав потребителей»</h3>
+          </div>
+          <div class="legal-actions">
+            <a class="legal-action" href="https://pravo.gov.ru/proxy/ips/?docbody=&amp;nd=102014512" target="_blank" rel="noopener noreferrer" aria-label="Перейти на сайт: Закон РФ от 07.02.1992 № 2300-1 «О защите прав потребителей»">Перейти на сайт</a>
+          </div>
+        </li>
+        <li class="legal-entry">
+          <div>
+            <h3>Приказ Минздрава России от 13.03.2025 № 118н о требованиях к информации на сайтах медицинских организаций</h3>
+          </div>
+          <div class="legal-actions">
+            <a class="legal-action" href="https://publication.pravo.gov.ru/document/0001202504110006" target="_blank" rel="noopener noreferrer" aria-label="Перейти на сайт: Приказ Минздрава России от 13.03.2025 № 118н о требованиях к информации на сайтах медицинских организаций">Перейти на сайт</a>
+          </div>
+        </li>
+        <li class="legal-entry">
+          <div>
+            <h3>Федеральный закон от 27.07.2006 № 152-ФЗ «О персональных данных»</h3>
+          </div>
+          <div class="legal-actions">
+            <a class="legal-action" href="https://pravo.gov.ru/proxy/ips/?docbody=&amp;nd=102108261" target="_blank" rel="noopener noreferrer" aria-label="Перейти на сайт: Федеральный закон от 27.07.2006 № 152-ФЗ «О персональных данных»">Перейти на сайт</a>
           </div>
         </li>
         <li class="legal-entry">
@@ -173,7 +181,7 @@
             <h3>Политика конфиденциальности сайта</h3>
           </div>
           <div class="legal-actions">
-            <a class="clinic-action legal-action" href="./#privacy" aria-label="Читать подробнее: Политика конфиденциальности сайта">Читать подробнее</a>
+            <a class="legal-action" href="./#privacy" aria-label="Читать подробнее: Политика конфиденциальности сайта">Читать подробнее</a>
           </div>
         </li>
       </ul>
@@ -181,11 +189,7 @@
 
     <section class="legal-block" id="clinic-documents" aria-labelledby="clinic-documents-title">
       <h2 id="clinic-documents-title">Правовая информация клиники</h2>
-      <section class="legal-reception" id="reception" aria-labelledby="reception-title">
-        <h3 id="reception-title">Приём граждан руководителем клиники</h3>
-        <p>Клиника «Практик Дент», среда с <time datetime="16:00">16:00</time> до <time datetime="17:00">17:00</time>.</p>
-      </section>
-      <div class="clinic-information legal-clinic-information" id="organization">
+      <div class="legal-clinic-information" id="organization">
         <article class="clinic-information-card">
           <h3>Основные сведения</h3>
           <dl class="clinic-requisites">
@@ -196,95 +200,18 @@
             <div><dt>Дата государственной регистрации</dt><dd>21 июля 2006 года</dd></div>
             <div><dt>Директор</dt><dd>Страхова Светлана Николаевна</dd></div>
             <div><dt>Юридический адрес</dt><dd>630511, Новосибирская область, Новосибирский район, с. Криводановка, тер. Микрорайон, д.&nbsp;35</dd></div>
+            <div><dt>Телефоны</dt><dd><a href="tel:+73832975063">+7 (383) 297-50-63</a><br><a href="tel:+79537854003">+7 (953) 785-40-03</a></dd></div>
+            <div><dt>Электронная почта</dt><dd><a href="mailto:svetaslav2@yandex.ru">svetaslav2@yandex.ru</a></dd></div>
           </dl>
-        </article>
-        <article class="clinic-information-card">
-          <h3>Адрес приёма и контакты</h3>
-          <address>630511, Новосибирская область, Новосибирский район, с. Криводановка, Микрорайон, д.&nbsp;35, помещения&nbsp;1–4, первый этаж</address>
-          <p><a href="https://2gis.ru/novosibirsk/firm/141265770127257" target="_blank" rel="noopener noreferrer">Схема проезда в 2ГИС</a></p>
-          <p><a href="tel:+73832975063">+7 (383) 297-50-63</a><br><a href="tel:+79537854003">+7 (953) 785-40-03</a></p>
-          <p>Электронная почта:<br><a href="mailto:svetaslav2@yandex.ru">svetaslav2@yandex.ru</a></p>
         </article>
       </div>
       <ul class="legal-directory legal-directory--files">
         <li class="legal-entry">
           <div>
-            <h3>Согласие на обработку персональных данных</h3>
-          </div>
-          <div class="legal-actions">
-            <a class="clinic-action legal-action" href="assets/clinic-documents/previews/personal-data-consent.html" aria-label="Открыть: Согласие на обработку персональных данных">Открыть</a>
-          </div>
-        </li>
-        <li class="legal-entry">
-          <div>
-            <h3>Пользовательское соглашение</h3>
-          </div>
-          <div class="legal-actions">
-            <a class="clinic-action legal-action" href="assets/clinic-documents/previews/user-agreement.html" aria-label="Открыть: Пользовательское соглашение">Открыть</a>
-          </div>
-        </li>
-        <li class="legal-entry">
-          <div>
-            <h3>Политика обработки персональных данных</h3>
-          </div>
-          <div class="legal-actions">
-            <a class="clinic-action legal-action" href="assets/clinic-documents/previews/personal-data-policy.html" aria-label="Открыть: Политика обработки персональных данных">Открыть</a>
-          </div>
-        </li>
-        <li class="legal-entry">
-          <div>
-            <h3>Политика обработки файлов cookie</h3>
-          </div>
-          <div class="legal-actions">
-            <a class="clinic-action legal-action" href="assets/clinic-documents/previews/cookie-policy.html" aria-label="Открыть: Политика обработки файлов cookie">Открыть</a>
-          </div>
-        </li>
-        <li class="legal-entry">
-          <div>
             <h3>Договор оказания платных медицинских услуг</h3>
           </div>
           <div class="legal-actions">
-            <a class="clinic-action legal-action" href="assets/clinic-documents/previews/medical-services-contract.html" aria-label="Открыть: Договор оказания платных медицинских услуг">Открыть</a>
-          </div>
-        </li>
-        <li class="legal-entry">
-          <div>
-            <h3>Положение об установлении гарантийного срока</h3>
-          </div>
-          <div class="legal-actions">
-            <a class="clinic-action legal-action" href="assets/clinic-documents/previews/warranty-policy.html" aria-label="Открыть: Положение об установлении гарантийного срока">Открыть</a>
-          </div>
-        </li>
-        <li class="legal-entry">
-          <div>
-            <h3>Правила внутреннего распорядка</h3>
-          </div>
-          <div class="legal-actions">
-            <a class="clinic-action legal-action" href="assets/clinic-documents/previews/internal-rules.html" aria-label="Открыть: Правила внутреннего распорядка">Открыть</a>
-          </div>
-        </li>
-        <li class="legal-entry">
-          <div>
-            <h3>О запрете курения</h3>
-          </div>
-          <div class="legal-actions">
-            <a class="clinic-action legal-action" href="assets/clinic-documents/previews/no-smoking.html" aria-label="Открыть: О запрете курения">Открыть</a>
-          </div>
-        </li>
-        <li class="legal-entry">
-          <div>
-            <h3>Информация о сроках ожидания медицинской помощи</h3>
-          </div>
-          <div class="legal-actions">
-            <a class="clinic-action legal-action" href="assets/clinic-documents/previews/waiting-times.html" aria-label="Открыть: Информация о сроках ожидания медицинской помощи">Открыть</a>
-          </div>
-        </li>
-        <li class="legal-entry">
-          <div>
-            <h3>Информация о льготах</h3>
-          </div>
-          <div class="legal-actions">
-            <a class="clinic-action legal-action" href="assets/clinic-documents/previews/benefits.html" aria-label="Открыть: Информация о льготах">Открыть</a>
+            <a class="legal-action" href="assets/clinic-documents/previews/medical-services-contract.html" aria-label="Открыть документ: Договор оказания платных медицинских услуг">Открыть документ</a>
           </div>
         </li>
         <li class="legal-entry">
@@ -292,7 +219,7 @@
             <h3>Информированное добровольное согласие</h3>
           </div>
           <div class="legal-actions">
-            <a class="clinic-action legal-action" href="assets/clinic-documents/previews/informed-consent.html" aria-label="Открыть: Информированное добровольное согласие">Открыть</a>
+            <a class="legal-action" href="assets/clinic-documents/previews/informed-consent.html" aria-label="Открыть документ: Информированное добровольное согласие">Открыть документ</a>
           </div>
         </li>
         <li class="legal-entry">
@@ -300,7 +227,79 @@
             <h3>Правила записи на первичный приём</h3>
           </div>
           <div class="legal-actions">
-            <a class="clinic-action legal-action" href="assets/clinic-documents/previews/initial-appointment.html" aria-label="Открыть: Правила записи на первичный приём">Открыть</a>
+            <a class="legal-action" href="assets/clinic-documents/previews/initial-appointment.html" aria-label="Открыть документ: Правила записи на первичный приём">Открыть документ</a>
+          </div>
+        </li>
+        <li class="legal-entry">
+          <div>
+            <h3>Положение об установлении гарантийного срока</h3>
+          </div>
+          <div class="legal-actions">
+            <a class="legal-action" href="assets/clinic-documents/previews/warranty-policy.html" aria-label="Открыть документ: Положение об установлении гарантийного срока">Открыть документ</a>
+          </div>
+        </li>
+        <li class="legal-entry" id="licenses">
+          <div>
+            <h3>Лицензия на медицинскую деятельность</h3>
+          </div>
+          <div class="legal-actions">
+            <a class="legal-action" href="assets/clinic-documents/previews/license-2015.html" aria-label="Открыть документ: Лицензия на медицинскую деятельность">Открыть документ</a>
+          </div>
+        </li>
+        <li class="legal-entry">
+          <div>
+            <h3>Правила внутреннего распорядка</h3>
+          </div>
+          <div class="legal-actions">
+            <a class="legal-action" href="assets/clinic-documents/previews/internal-rules.html" aria-label="Открыть документ: Правила внутреннего распорядка">Открыть документ</a>
+          </div>
+        </li>
+        <li class="legal-entry">
+          <div>
+            <h3>Информация о сроках ожидания медицинской помощи</h3>
+          </div>
+          <div class="legal-actions">
+            <a class="legal-action" href="assets/clinic-documents/previews/waiting-times.html" aria-label="Открыть документ: Информация о сроках ожидания медицинской помощи">Открыть документ</a>
+          </div>
+        </li>
+        <li class="legal-entry">
+          <div>
+            <h3>Информация о льготах</h3>
+          </div>
+          <div class="legal-actions">
+            <a class="legal-action" href="assets/clinic-documents/previews/benefits.html" aria-label="Открыть документ: Информация о льготах">Открыть документ</a>
+          </div>
+        </li>
+        <li class="legal-entry">
+          <div>
+            <h3>Согласие на обработку персональных данных</h3>
+          </div>
+          <div class="legal-actions">
+            <a class="legal-action" href="assets/clinic-documents/previews/personal-data-consent.html" aria-label="Открыть документ: Согласие на обработку персональных данных">Открыть документ</a>
+          </div>
+        </li>
+        <li class="legal-entry">
+          <div>
+            <h3>Политика обработки персональных данных</h3>
+          </div>
+          <div class="legal-actions">
+            <a class="legal-action" href="assets/clinic-documents/previews/personal-data-policy.html" aria-label="Открыть документ: Политика обработки персональных данных">Открыть документ</a>
+          </div>
+        </li>
+        <li class="legal-entry">
+          <div>
+            <h3>Пользовательское соглашение</h3>
+          </div>
+          <div class="legal-actions">
+            <a class="legal-action" href="assets/clinic-documents/previews/user-agreement.html" aria-label="Открыть документ: Пользовательское соглашение">Открыть документ</a>
+          </div>
+        </li>
+        <li class="legal-entry">
+          <div>
+            <h3>Политика обработки файлов cookie</h3>
+          </div>
+          <div class="legal-actions">
+            <a class="legal-action" href="assets/clinic-documents/previews/cookie-policy.html" aria-label="Открыть документ: Политика обработки файлов cookie">Открыть документ</a>
           </div>
         </li>
         <li class="legal-entry">
@@ -308,7 +307,7 @@
             <h3>Перечень мероприятий по улучшению условий и охраны труда работников</h3>
           </div>
           <div class="legal-actions">
-            <a class="clinic-action legal-action" href="assets/clinic-documents/previews/working-conditions-measures.html" aria-label="Открыть: Перечень мероприятий по улучшению условий и охраны труда работников">Открыть</a>
+            <a class="legal-action" href="assets/clinic-documents/previews/working-conditions-measures.html" aria-label="Открыть документ: Перечень мероприятий по улучшению условий и охраны труда работников">Открыть документ</a>
           </div>
         </li>
         <li class="legal-entry">
@@ -316,23 +315,15 @@
             <h3>Сводная ведомость результатов проведения СОУТ</h3>
           </div>
           <div class="legal-actions">
-            <a class="clinic-action legal-action" href="assets/clinic-documents/previews/sout-summary.html" aria-label="Открыть: Сводная ведомость результатов проведения СОУТ">Открыть</a>
-          </div>
-        </li>
-        <li class="legal-entry" id="licenses">
-          <div>
-            <h3>Лицензия № ЛО-54-01-003247 от 20 апреля 2015 года</h3>
-          </div>
-          <div class="legal-actions">
-            <a class="clinic-action legal-action" href="assets/clinic-documents/previews/license-2015.html" aria-label="Открыть: Лицензия № ЛО-54-01-003247 от 20 апреля 2015 года">Открыть</a>
+            <a class="legal-action" href="assets/clinic-documents/previews/sout-summary.html" aria-label="Открыть документ: Сводная ведомость результатов проведения СОУТ">Открыть документ</a>
           </div>
         </li>
         <li class="legal-entry">
           <div>
-            <h3>Выписка из реестра лицензий</h3>
+            <h3>О запрете курения</h3>
           </div>
           <div class="legal-actions">
-            <a class="clinic-action legal-action" href="assets/clinic-documents/previews/registry-extract.html" aria-label="Открыть: Выписка из реестра лицензий">Открыть</a>
+            <a class="legal-action" href="assets/clinic-documents/previews/no-smoking.html" aria-label="Открыть документ: О запрете курения">Открыть документ</a>
           </div>
         </li>
       </ul>
@@ -346,7 +337,7 @@
             <h3>Министерство здравоохранения Российской Федерации</h3>
           </div>
           <div class="legal-actions">
-            <a class="clinic-action legal-action" href="https://minzdrav.gov.ru/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт: Министерство здравоохранения Российской Федерации">Открыть сайт</a>
+            <a class="legal-action" href="https://minzdrav.gov.ru/" target="_blank" rel="noopener noreferrer" aria-label="Перейти на сайт: Министерство здравоохранения Российской Федерации">Перейти на сайт</a>
           </div>
         </li>
         <li class="legal-entry">
@@ -354,7 +345,7 @@
             <h3>Федеральная служба по надзору в сфере здравоохранения (Росздравнадзор)</h3>
           </div>
           <div class="legal-actions">
-            <a class="clinic-action legal-action" href="https://roszdravnadzor.gov.ru/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт: Федеральная служба по надзору в сфере здравоохранения (Росздравнадзор)">Открыть сайт</a>
+            <a class="legal-action" href="https://roszdravnadzor.gov.ru/" target="_blank" rel="noopener noreferrer" aria-label="Перейти на сайт: Федеральная служба по надзору в сфере здравоохранения (Росздравнадзор)">Перейти на сайт</a>
           </div>
         </li>
         <li class="legal-entry">
@@ -362,7 +353,7 @@
             <h3>Министерство здравоохранения Новосибирской области</h3>
           </div>
           <div class="legal-actions">
-            <a class="clinic-action legal-action" href="https://zdrav.nso.ru/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт: Министерство здравоохранения Новосибирской области">Открыть сайт</a>
+            <a class="legal-action" href="https://zdrav.nso.ru/" target="_blank" rel="noopener noreferrer" aria-label="Перейти на сайт: Министерство здравоохранения Новосибирской области">Перейти на сайт</a>
           </div>
         </li>
         <li class="legal-entry">
@@ -370,7 +361,7 @@
             <h3>Территориальный фонд обязательного медицинского страхования Новосибирской области</h3>
           </div>
           <div class="legal-actions">
-            <a class="clinic-action legal-action" href="https://www.novofoms.ru/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт: Территориальный фонд обязательного медицинского страхования Новосибирской области">Открыть сайт</a>
+            <a class="legal-action" href="https://www.novofoms.ru/" target="_blank" rel="noopener noreferrer" aria-label="Перейти на сайт: Территориальный фонд обязательного медицинского страхования Новосибирской области">Перейти на сайт</a>
           </div>
         </li>
         <li class="legal-entry">
@@ -378,7 +369,7 @@
             <h3>Управление Роспотребнадзора по Новосибирской области</h3>
           </div>
           <div class="legal-actions">
-            <a class="clinic-action legal-action" href="https://54.rospotrebnadzor.ru/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт: Управление Роспотребнадзора по Новосибирской области">Открыть сайт</a>
+            <a class="legal-action" href="https://54.rospotrebnadzor.ru/" target="_blank" rel="noopener noreferrer" aria-label="Перейти на сайт: Управление Роспотребнадзора по Новосибирской области">Перейти на сайт</a>
           </div>
         </li>
         <li class="legal-entry">
@@ -386,63 +377,12 @@
             <h3>Территориальный орган Росздравнадзора по Новосибирской области</h3>
           </div>
           <div class="legal-actions">
-            <a class="clinic-action legal-action" href="https://54reg.roszdravnadzor.gov.ru/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт: Территориальный орган Росздравнадзора по Новосибирской области">Открыть сайт</a>
+            <a class="legal-action" href="https://54reg.roszdravnadzor.gov.ru/" target="_blank" rel="noopener noreferrer" aria-label="Перейти на сайт: Территориальный орган Росздравнадзора по Новосибирской области">Перейти на сайт</a>
           </div>
         </li>
       </ul>
     </section>
 
-    <section class="legal-block" id="patient-information" aria-labelledby="patient-information-title">
-      <h2 id="patient-information-title">Информация для пациентов</h2>
-      <div class="legal-patient-grid">
-        <article class="legal-patient-topic" id="patient-appointment">
-          <h3>Запись и подготовка к приёму</h3>
-          <p>Запись на первичный приём осуществляется по телефонам <a href="tel:+73832975063">+7 (383) 297-50-63</a> и <a href="tel:+79537854003">+7 (953) 785-40-03</a>. При звонке можно уточнить специалиста, доступное время и организационные вопросы.</p>
-          <p>В данный момент на сайте отсутствуют: формы заявки, онлайн-оплаты или дистанционное заключения договора.</p>
-        </article>
-        <article class="legal-patient-topic" id="patient-paid-services">
-          <h3>Платные медицинские услуги</h3>
-          <p><a href="https://publication.pravo.gov.ru/document/0001202606010083" target="_blank" rel="noopener noreferrer">Правила предоставления платных медицинских услуг — постановление Правительства РФ от 30.05.2026 № 659</a></p>
-        </article>
-        <article class="legal-patient-topic" id="patient-rights">
-          <h3>Права и обязанности пациента</h3>
-          <ul>
-            <li>Выбирать врача и медицинскую организацию в порядке, установленном законом.</li>
-            <li>Получать понятную информацию о здоровье, вариантах вмешательства и своих правах.</li>
-            <li>Давать информированное добровольное согласие на вмешательство или отказываться от него с учётом предусмотренных законом исключений.</li>
-            <li>Получать медицинские документы и защиту сведений, составляющих врачебную тайну.</li>
-            <li>Обращаться за защитой своих прав и возмещением причинённого вреда в установленном порядке.</li>
-          </ul>
-          <p>Пациент обязан заботиться о сохранении здоровья, соблюдать назначенный режим лечения и правила поведения в медицинской организации.</p>
-          <p><a href="https://minzdrav.gov.ru/documents/7025-federalnyy-zakon-" target="_blank" rel="noopener noreferrer">Глава 4 Федерального закона № 323-ФЗ — полный перечень прав и обязанностей</a></p>
-        </article>
-        <article class="legal-patient-topic" id="patient-free-care">
-          <h3>Бесплатная медицинская помощь</h3>
-          <p>Граждане имеют право на медицинскую помощь без взимания платы в объёме, предусмотренном федеральной и территориальной программами государственных гарантий. Порядок обращения, перечень участвующих организаций и условия ОМС можно уточнить в своей страховой медицинской организации или ТФОМС Новосибирской области.</p>
-          <ul>
-            <li><a href="https://static.government.ru/media/files/jOaAAOJdAT8F5J1VmdvrzeTkw5huazYr.pdf" target="_blank" rel="noopener noreferrer">Программа государственных гарантий на 2026 год и плановый период 2027–2028 годов</a></li>
-            <li><a href="https://www.novofoms.ru/about_system_OMC/index.php" target="_blank" rel="noopener noreferrer">Территориальная программа Новосибирской области</a></li>
-            <li>Контакт-центр ОМС Новосибирской области: <a href="tel:88002221515">8 (800) 222-15-15</a>.</li>
-          </ul>
-          <p>Эта информация о программе государственных гарантий сама по себе не означает участие ООО «Практик-дент» в ОМС.</p>
-        </article>
-        <article class="legal-patient-topic" id="patient-standards">
-          <h3>Стандарты и клинические рекомендации</h3>
-          <p>Официальные документы доступны в государственных источниках. Применимые к конкретному случаю рекомендации и стандарты определяет специалист.</p>
-          <ul>
-            <li><a href="https://pravo.gov.ru/" target="_blank" rel="noopener noreferrer">Официальный интернет-портал правовой информации — стандарты медицинской помощи и правовые акты</a></li>
-            <li><a href="https://cr.minzdrav.gov.ru/" target="_blank" rel="noopener noreferrer">Рубрикатор клинических рекомендаций Минздрава России</a></li>
-          </ul>
-        </article>
-        <article class="legal-patient-topic" id="patient-feedback">
-          <h3>Обратная связь и обращения</h3>
-          <p>Направить обращение в клинику можно на <a href="mailto:svetaslav2@yandex.ru">svetaslav2@yandex.ru</a> или уточнить порядок обращения по телефону <a href="tel:+73832975063">+7 (383) 297-50-63</a>.</p>
-          <p>Не отправляйте медицинские документы и другие чувствительные сведения в обычном электронном письме без предварительного согласования безопасного способа передачи.</p>
-          <p><a href="https://2gis.ru/novosibirsk/firm/141265770127257/tab/reviews" target="_blank" rel="noopener noreferrer">Открыть отзывы и оставить мнение о клинике в 2ГИС</a></p>
-          <p><a href="#authorities">Сайты контролирующих органов</a></p>
-        </article>
-      </div>
-    </section>
   </main>
   <a class="back-to-top" data-back-to-top href="#top" aria-label="Наверх" title="Наверх"></a>
   <footer class="site-footer">
